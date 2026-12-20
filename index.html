@@ -68,7 +68,7 @@
         .btn-admin { background: #f59e0b; color: #0f172a; }
 
         .hero {
-            min-height: 90vh;
+            min-height: 85vh;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -154,13 +154,46 @@
             flex-wrap: wrap;
         }
 
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .password-box {
+            display: none;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .password-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .password-grid input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #f8fafc;
+            outline: none;
+        }
+
         table { width: 100%; border-collapse: collapse; min-width: 580px; }
         th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; }
         th { background: #0f172a; color: #f59e0b; }
         td img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
 
         .btn-delete { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; }
-        .btn-logout { background: #64748b; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+        .btn-logout { background: #64748b; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-pass { background: #38bdf8; color: #0f172a; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
 
         footer {
             text-align: center;
@@ -242,8 +275,27 @@
         <div class="admin-panel" id="adminPanel">
             <div class="admin-header">
                 <h3 style="color:#f59e0b;">সকল ইউজারের তালিকা (শুধুমাত্র Admin)</h3>
-                <button type="button" class="btn-logout" onclick="adminLogout()">লগআউট</button>
+                <div class="admin-actions">
+                    <button type="button" class="btn-pass" onclick="togglePasswordBox()">পাসওয়ার্ড পরিবর্তন</button>
+                    <button type="button" class="btn-logout" onclick="adminLogout()">লগআউট</button>
+                </div>
             </div>
+
+            <!-- Admin ড্যাশবোর্ডের ভেতর পাসওয়ার্ড পরিবর্তনের অপশন -->
+            <div class="password-box" id="passwordBox">
+                <h4 style="color:#38bdf8; margin-bottom:12px;">Admin Password পরিবর্তন করুন</h4>
+                <div class="password-grid">
+                    <input type="password" id="currentAdminPass" placeholder="বর্তমান পাসওয়ার্ড">
+                    <input type="password" id="newAdminPass" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)">
+                    <input type="password" id="confirmAdminPass" placeholder="নতুন পাসওয়ার্ড নিশ্চিত করুন">
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <button type="button" class="btn-pass" onclick="saveNewAdminPassword()">সেভ করুন</button>
+                    <button type="button" class="btn-logout" onclick="togglePasswordBox(false)">বাতিল</button>
+                    <span id="passStatusMsg" style="font-size:14px;"></span>
+                </div>
+            </div>
+
             <table>
                 <thead>
                     <tr>
@@ -266,6 +318,25 @@
 
     <script>
         let memoryUsers = [];
+        let memoryAdminPass = '123456';
+
+        function readAdminPassword() {
+            try {
+                const saved = localStorage.getItem('kpi_admin_pass');
+                return saved || memoryAdminPass;
+            } catch (err) {
+                return memoryAdminPass;
+            }
+        }
+
+        function writeAdminPassword(newPass) {
+            memoryAdminPass = newPass;
+            try {
+                localStorage.setItem('kpi_admin_pass', newPass);
+            } catch (err) {
+                // Restricted WebView/iframe fallback
+            }
+        }
 
         function readUsers() {
             try {
@@ -295,16 +366,65 @@
             const user = (userInput ? userInput.value : '').trim().toLowerCase();
             const pass = (passInput ? passInput.value : '').trim();
 
-            if (user === 'admin' && pass === '123456') {
+            if (user === 'admin' && pass === readAdminPassword()) {
                 err.style.display = 'none';
                 document.getElementById('adminLoginBox').style.display = 'none';
                 document.getElementById('adminPanel').style.display = 'block';
+                togglePasswordBox(false);
                 loadUsersForAdmin();
             } else {
                 err.style.display = 'block';
-                err.innerText = 'ভুল Username বা Password! Username: admin, Password: 123456 দিন।';
+                err.innerText = 'ভুল Username বা Password! আবার চেষ্টা করুন।';
             }
             return false;
+        }
+
+        function togglePasswordBox(forceState) {
+            const box = document.getElementById('passwordBox');
+            const status = document.getElementById('passStatusMsg');
+            const nextState = typeof forceState === 'boolean'
+                ? forceState
+                : box.style.display !== 'block';
+
+            box.style.display = nextState ? 'block' : 'none';
+            status.innerText = '';
+            if (!nextState) {
+                document.getElementById('currentAdminPass').value = '';
+                document.getElementById('newAdminPass').value = '';
+                document.getElementById('confirmAdminPass').value = '';
+            }
+        }
+
+        function saveNewAdminPassword() {
+            const currentPass = document.getElementById('currentAdminPass').value.trim();
+            const newPass = document.getElementById('newAdminPass').value.trim();
+            const confirmPass = document.getElementById('confirmAdminPass').value.trim();
+            const status = document.getElementById('passStatusMsg');
+
+            if (currentPass !== readAdminPassword()) {
+                status.style.color = '#f87171';
+                status.innerText = 'বর্তমান পাসওয়ার্ড সঠিক নয়।';
+                return;
+            }
+
+            if (newPass.length < 4) {
+                status.style.color = '#f87171';
+                status.innerText = 'নতুন পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে।';
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                status.style.color = '#f87171';
+                status.innerText = 'নতুন পাসওয়ার্ড দুটি মেলেনি।';
+                return;
+            }
+
+            writeAdminPassword(newPass);
+            status.style.color = '#4ade80';
+            status.innerText = 'পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!';
+            document.getElementById('currentAdminPass').value = '';
+            document.getElementById('newAdminPass').value = '';
+            document.getElementById('confirmAdminPass').value = '';
         }
 
         document.getElementById('userDataForm').addEventListener('submit', function(e) {
@@ -366,16 +486,4 @@
         }
 
         function deleteUser(id) {
-            const users = readUsers().filter(user => user.id !== id);
-            writeUsers(users);
-            loadUsersForAdmin();
-        }
-
-        function adminLogout() {
-            document.getElementById('adminPanel').style.display = 'none';
-            document.getElementById('adminLoginBox').style.display = 'block';
-            document.getElementById('adminPass').value = '';
-        }
-    </script>
-</body>
-</html>
+            const users = readUsers().filter(user => user.id
