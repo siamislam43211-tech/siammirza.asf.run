@@ -53,9 +53,7 @@
             transition: color 0.3s;
         }
 
-        nav a:hover {
-            color: #38bdf8;
-        }
+        nav a:hover { color: #38bdf8; }
 
         .nav-btn {
             padding: 7px 14px;
@@ -64,23 +62,13 @@
             font-size: 14px;
             cursor: pointer;
             border: none;
-            transition: 0.3s;
         }
 
-        .btn-user {
-            background: #38bdf8;
-            color: #0f172a;
-        }
-        .btn-user:hover { background: #0ea5e9; }
-
-        .btn-admin {
-            background: #f59e0b;
-            color: #0f172a;
-        }
-        .btn-admin:hover { background: #d97706; }
+        .btn-user { background: #38bdf8; color: #0f172a; }
+        .btn-admin { background: #f59e0b; color: #0f172a; }
 
         .hero {
-            min-height: 100vh;
+            min-height: 90vh;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -89,157 +77,54 @@
             flex-wrap: wrap;
         }
 
-        .hero-text {
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .hero-text h1 {
-            font-size: 44px;
-            margin-bottom: 15px;
-            color: #f8fafc;
-        }
-
-        .hero-text h1 span {
-            color: #38bdf8;
-        }
-
-        .hero-text p {
-            font-size: 18px;
-            color: #94a3b8;
-            margin-bottom: 25px;
-        }
+        .hero-text { flex: 1; min-width: 300px; }
+        .hero-text h1 { font-size: 42px; margin-bottom: 15px; }
+        .hero-text h1 span { color: #38bdf8; }
+        .hero-text p { font-size: 18px; color: #94a3b8; margin-bottom: 25px; }
 
         .btn {
             display: inline-block;
-            padding: 12px 28px;
+            padding: 12px 24px;
             background: #38bdf8;
             color: #0f172a;
             text-decoration: none;
             border-radius: 8px;
             font-weight: bold;
-            transition: transform 0.3s, background 0.3s;
             border: none;
             cursor: pointer;
         }
 
-        .btn:hover {
-            background: #0ea5e9;
-            transform: translateY(-3px);
-        }
-
-        .hero-img {
-            flex: 1;
-            min-width: 280px;
-            display: flex;
-            justify-content: center;
-        }
-
+        .hero-img { flex: 1; min-width: 280px; display: flex; justify-content: center; }
         .hero-img img {
-            width: 320px;
-            height: 320px;
+            width: 300px;
+            height: 300px;
             object-fit: cover;
             border-radius: 50%;
             border: 4px solid #38bdf8;
-            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
             animation: float 3s ease-in-out infinite;
         }
 
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+            50% { transform: translateY(-18px); }
         }
 
-        section {
-            padding: 80px 8%;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 34px;
-            margin-bottom: 40px;
-            color: #f8fafc;
-        }
-
-        .section-title span {
-            color: #38bdf8;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background: #1e293b;
-            padding: 20px;
-            border-radius: 12px;
-            text-align: center;
-            border: 1px solid #334155;
-        }
-
-        .card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .card h3 {
-            margin-bottom: 8px;
-            color: #38bdf8;
-        }
-
-        .card p {
-            font-size: 14px;
-            color: #94a3b8;
-        }
-
-        .anim-zoom { transition: transform 0.4s ease; }
-        .anim-zoom:hover { transform: scale(1.08); }
-
-        .anim-pulse { animation: pulse 2s infinite; }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .anim-rotate {
-            animation: spin 10s linear infinite;
-            border-radius: 50% !important;
-            width: 180px !important;
-            height: 180px !important;
-            margin: 10px auto !important;
-        }
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
+        section { padding: 75px 8%; }
+        .section-title { text-align: center; font-size: 32px; margin-bottom: 35px; }
+        .section-title span { color: #38bdf8; }
 
         .form-box {
-            max-width: 550px;
+            max-width: 540px;
             margin: 0 auto;
             background: #1e293b;
-            padding: 30px;
+            padding: 28px;
             border-radius: 12px;
             border: 1px solid #334155;
         }
 
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            color: #cbd5e1;
-            font-size: 14px;
-        }
-
-        .form-group input,
-        .form-group textarea {
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; margin-bottom: 6px; color: #cbd5e1; font-size: 14px; }
+        .form-group input {
             width: 100%;
             padding: 12px;
             border-radius: 6px;
@@ -247,11 +132,6 @@
             background: #0f172a;
             color: #f8fafc;
             outline: none;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            border-color: #38bdf8;
         }
 
         .admin-panel {
@@ -270,90 +150,24 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
-            flex-wrap: wrap;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 600px;
-        }
+        table { width: 100%; border-collapse: collapse; min-width: 580px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background: #0f172a; color: #f59e0b; }
+        td img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
 
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid #334155;
-        }
-
-        th {
-            background: #0f172a;
-            color: #f59e0b;
-        }
-
-        td img {
-            width: 60px;
-            height: 60px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 2px solid #38bdf8;
-        }
-
-        .btn-delete {
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .btn-delete:hover { background: #dc2626; }
-
-        .btn-logout {
-            background: #64748b;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .about-box {
-            background: #1e293b;
-            padding: 35px;
-            border-radius: 12px;
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-            border: 1px solid #334155;
-        }
-
-        .about-box p {
-            color: #cbd5e1;
-            font-size: 17px;
-        }
+        .btn-delete { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; }
+        .btn-logout { background: #64748b; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
 
         footer {
             text-align: center;
-            padding: 25px;
+            padding: 24px;
             background: #0b1120;
             color: #64748b;
             border-top: 1px solid #1e293b;
-        }
-
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 10px;
-                padding: 12px 4%;
-            }
-            .hero {
-                text-align: center;
-                flex-direction: column-reverse;
-                padding-top: 140px;
-            }
-            .hero-text h1 { font-size: 32px; }
         }
     </style>
 </head>
@@ -363,8 +177,6 @@
         <div class="logo">Siam Mirza | KPI</div>
         <nav>
             <a href="#home">হোম</a>
-            <a href="#gallery">গ্যালারি</a>
-            <a href="#about">সম্পর্কে</a>
             <a href="#user-login" class="nav-btn btn-user" style="color:#0f172a;">User Login</a>
             <a href="#admin-login" class="nav-btn btn-admin" style="color:#0f172a;">Admin Login</a>
         </nav>
@@ -373,7 +185,7 @@
     <section id="home" class="hero">
         <div class="hero-text">
             <h1>স্বাগতম! আমি <span>Siam Mirza</span></h1>
-            <p>Kushtia Polytechnic Institute — আধুনিক, রেসপন্সিভ এবং আকর্ষণীয় অ্যানিমেশনযুক্ত ওয়েবসাইট।</p>
+            <p>Kushtia Polytechnic Institute — ইউজার তথ্য জমা ও অ্যাডমিন প্যানেল।</p>
             <a href="#user-login" class="btn">User তথ্য যোগ করুন</a>
         </div>
         <div class="hero-img">
@@ -384,9 +196,6 @@
     <section id="user-login">
         <h2 class="section-title">User <span>Login ও তথ্য জমা</span></h2>
         <div class="form-box">
-            <p style="text-align:center; color:#94a3b8; margin-bottom:20px; font-size:14px;">
-                এখানে আপনার নাম, রোল, ফোন নম্বর এবং ছবি যোগ করুন। নিরাপত্তার জন্য আপনার জমা দেওয়া তথ্য আপনি নিজে দেখতে পারবেন না, শুধুমাত্র <strong>Admin</strong> দেখতে পারবেন।
-            </p>
             <form id="userDataForm">
                 <div class="form-group">
                     <label for="uName">নাম (Name)</label>
@@ -412,26 +221,28 @@
 
     <section id="admin-login">
         <h2 class="section-title">Admin <span style="color:#f59e0b;">Login</span></h2>
-        
+
         <div class="form-box" id="adminLoginBox">
-            <form id="adminLoginForm">
+            <form id="adminLoginForm" onsubmit="return handleAdminLogin(event);">
                 <div class="form-group">
                     <label for="adminUser">Admin Username</label>
-                    <input type="text" id="adminUser" placeholder="admin" autocapitalize="off" autocomplete="username" required>
+                    <input type="text" id="adminUser" value="admin" autocapitalize="off" autocomplete="username" required>
                 </div>
                 <div class="form-group">
                     <label for="adminPass">Admin Password</label>
                     <input type="password" id="adminPass" placeholder="123456" autocomplete="current-password" required>
                 </div>
-                <button type="submit" class="btn btn-admin" style="width: 100%; background:#f59e0b; color:#0f172a;">Admin লগইন</button>
+                <button type="button" id="adminLoginBtn" onclick="handleAdminLogin(event)" class="btn btn-admin" style="width: 100%; background:#f59e0b; color:#0f172a;">
+                    Admin লগইন
+                </button>
             </form>
             <p id="adminErrorMsg" style="display:none; color:#f87171; text-align:center; margin-top:12px;"></p>
         </div>
 
         <div class="admin-panel" id="adminPanel">
             <div class="admin-header">
-                <h3 style="color:#f59e0b;">সকল ইউজারের তালিকা (শুধুমাত্র Admin-এর জন্য)</h3>
-                <button class="btn-logout" onclick="adminLogout()">লগআউট</button>
+                <h3 style="color:#f59e0b;">সকল ইউজারের তালিকা (শুধুমাত্র Admin)</h3>
+                <button type="button" class="btn-logout" onclick="adminLogout()">লগআউট</button>
             </div>
             <table>
                 <thead>
@@ -449,39 +260,122 @@
         </div>
     </section>
 
-    <section id="gallery">
-        <h2 class="section-title">অ্যানিমেশন <span>গ্যালারি</span></h2>
-        <div class="gallery-grid">
-            <div class="card">
-                <img class="anim-zoom" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=500&q=80" alt="জুম ইফেক্ট">
-                <h3>হোভার জুম ইফেক্ট</h3>
-                <p>ছবির ওপর মাউস নিলে এটি স্মুথভাবে বড় হবে।</p>
-            </div>
-
-            <div class="card">
-                <img class="anim-pulse" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=500&q=80" alt="পালস ইফেক্ট">
-                <h3>পালস অ্যানিমেশন</h3>
-                <p>ছবিটি ধীরে ধীরে বড়-ছোট হতে থাকবে।</p>
-            </div>
-
-            <div class="card">
-                <img class="anim-rotate" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80" alt="ঘূর্ণন ইফেক্ট">
-                <h3>রোটেট অ্যানিমেশন</h3>
-                <p>ছবিটি অবিরাম বৃত্তাকারে ঘুরতে থাকবে।</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="about">
-        <h2 class="section-title">আমার <span>সম্পর্কে</span></h2>
-        <div class="about-box">
-            <p>আমি Siam Mirza, <strong>Kushtia Polytechnic Institute</strong>-এর একজন শিক্ষার্থী। HTML, CSS এবং JavaScript দিয়ে দ্রুতগতির ও সুন্দর ওয়েবসাইট তৈরি করতে ভালোবাসি।</p>
-        </div>
-    </section>
-
     <footer>
-        <p>© ২০২৬ Siam Mirza - Kushtia Polytechnic Institute। সর্বস্বত্ব সংরক্ষিত।</p>
+        <p>© ২০২৬ Siam Mirza - Kushtia Polytechnic Institute।</p>
     </footer>
 
     <script>
-        document.getElementById('userDataForm').addEvent
+        let memoryUsers = [];
+
+        function readUsers() {
+            try {
+                const raw = localStorage.getItem('kpi_users');
+                return raw ? JSON.parse(raw) : memoryUsers;
+            } catch (err) {
+                return memoryUsers;
+            }
+        }
+
+        function writeUsers(users) {
+            memoryUsers = users;
+            try {
+                localStorage.setItem('kpi_users', JSON.stringify(users));
+            } catch (err) {
+                // Restricted WebView/iframe fallback
+            }
+        }
+
+        function handleAdminLogin(e) {
+            if (e && e.preventDefault) e.preventDefault();
+
+            const userInput = document.getElementById('adminUser');
+            const passInput = document.getElementById('adminPass');
+            const err = document.getElementById('adminErrorMsg');
+
+            const user = (userInput ? userInput.value : '').trim().toLowerCase();
+            const pass = (passInput ? passInput.value : '').trim();
+
+            if (user === 'admin' && pass === '123456') {
+                err.style.display = 'none';
+                document.getElementById('adminLoginBox').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                loadUsersForAdmin();
+            } else {
+                err.style.display = 'block';
+                err.innerText = 'ভুল Username বা Password! Username: admin, Password: 123456 দিন।';
+            }
+            return false;
+        }
+
+        document.getElementById('userDataForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('uName').value.trim();
+            const roll = document.getElementById('uRoll').value.trim();
+            const phone = document.getElementById('uPhone').value.trim();
+            const file = document.getElementById('uPic').files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const users = readUsers();
+                users.push({
+                    id: Date.now(),
+                    name: name,
+                    roll: roll,
+                    phone: phone,
+                    picture: event.target.result
+                });
+                writeUsers(users);
+
+                document.getElementById('userDataForm').reset();
+                const msg = document.getElementById('userSuccessMsg');
+                msg.style.display = 'block';
+                msg.innerText = 'ধন্যবাদ ' + name + '! তথ্য Admin-এর কাছে জমা হয়েছে।';
+
+                if (document.getElementById('adminPanel').style.display === 'block') {
+                    loadUsersForAdmin();
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function loadUsersForAdmin() {
+            const tbody = document.getElementById('userDataTableBody');
+            const noDataMsg = document.getElementById('noDataMsg');
+            const users = readUsers();
+
+            tbody.innerHTML = '';
+            if (users.length === 0) {
+                noDataMsg.style.display = 'block';
+                return;
+            }
+            noDataMsg.style.display = 'none';
+
+            users.forEach(user => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${user.picture}" alt="${user.name}"></td>
+                    <td>${user.name}</td>
+                    <td>${user.roll}</td>
+                    <td>${user.phone}</td>
+                    <td><button type="button" class="btn-delete" onclick="deleteUser(${user.id})">ডিলিট</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function deleteUser(id) {
+            const users = readUsers().filter(user => user.id !== id);
+            writeUsers(users);
+            loadUsersForAdmin();
+        }
+
+        function adminLogout() {
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('adminLoginBox').style.display = 'block';
+            document.getElementById('adminPass').value = '';
+        }
+    </script>
+</body>
+</html>
