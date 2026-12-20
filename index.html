@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>আমার পোর্টফোলিও - অ্যানিমেটেড ওয়েবসাইট</title>
+    <title>Siam Mirza - Kushtia Polytechnic Institute</title>
     <style>
         /* বেসিক রিসেট এবং ফন্ট */
         * {
@@ -22,13 +22,13 @@
 
         /* নেভিগেশন বার */
         header {
-            background: rgba(15, 23, 42, 0.9);
+            background: rgba(15, 23, 42, 0.95);
             backdrop-filter: blur(10px);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            padding: 15px 8%;
+            padding: 15px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -36,16 +36,22 @@
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: bold;
             color: #38bdf8;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         nav a {
             color: #cbd5e1;
             text-decoration: none;
-            margin-left: 25px;
-            font-size: 16px;
+            font-size: 15px;
             transition: color 0.3s;
         }
 
@@ -53,13 +59,35 @@
             color: #38bdf8;
         }
 
+        .nav-btn {
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-user {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+        .btn-user:hover { background: #0ea5e9; }
+
+        .btn-admin {
+            background: #f59e0b;
+            color: #0f172a;
+        }
+        .btn-admin:hover { background: #d97706; }
+
         /* হিরো সেকশন */
         .hero {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 100px 8% 50px;
+            padding: 110px 8% 50px;
             gap: 40px;
             flex-wrap: wrap;
         }
@@ -70,7 +98,7 @@
         }
 
         .hero-text h1 {
-            font-size: 48px;
+            font-size: 44px;
             margin-bottom: 15px;
             color: #f8fafc;
         }
@@ -175,17 +203,10 @@
             color: #94a3b8;
         }
 
-        /* বিভিন্ন অ্যানিমেশন ক্লাস */
-        .anim-zoom {
-            transition: transform 0.4s ease;
-        }
-        .anim-zoom:hover {
-            transform: scale(1.08);
-        }
+        .anim-zoom { transition: transform 0.4s ease; }
+        .anim-zoom:hover { transform: scale(1.08); }
 
-        .anim-pulse {
-            animation: pulse 2s infinite;
-        }
+        .anim-pulse { animation: pulse 2s infinite; }
         @keyframes pulse {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.05); }
@@ -203,25 +224,9 @@
             to { transform: rotate(360deg); }
         }
 
-        /* আমার সম্পর্কে */
-        .about-box {
-            background: #1e293b;
-            padding: 35px;
-            border-radius: 12px;
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-            border: 1px solid #334155;
-        }
-
-        .about-box p {
-            color: #cbd5e1;
-            font-size: 17px;
-        }
-
-        /* যোগাযোগ ফর্ম */
-        .contact-form {
-            max-width: 600px;
+        /* লগইন এবং ফর্ম বক্স */
+        .form-box {
+            max-width: 550px;
             margin: 0 auto;
             background: #1e293b;
             padding: 30px;
@@ -230,13 +235,14 @@
         }
 
         .form-group {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 6px;
             color: #cbd5e1;
+            font-size: 14px;
         }
 
         .form-group input,
@@ -255,6 +261,88 @@
             border-color: #38bdf8;
         }
 
+        /* অ্যাডমিন ড্যাশবোর্ড টেবিল */
+        .admin-panel {
+            display: none;
+            max-width: 1000px;
+            margin: 20px auto 0;
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #f59e0b;
+            overflow-x: auto;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            background: #0f172a;
+            color: #f59e0b;
+        }
+
+        td img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #38bdf8;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover { background: #dc2626; }
+
+        .btn-logout {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* আমার সম্পর্কে */
+        .about-box {
+            background: #1e293b;
+            padding: 35px;
+            border-radius: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+
+        .about-box p {
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
         /* ফুটার */
         footer {
             text-align: center;
@@ -266,17 +354,17 @@
 
         /* মোবাইল রেসপন্সিভ */
         @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 4%;
+            }
             .hero {
                 text-align: center;
                 flex-direction: column-reverse;
-                padding-top: 110px;
+                padding-top: 140px;
             }
-            .hero-text h1 {
-                font-size: 36px;
-            }
-            nav {
-                display: none;
-            }
+            .hero-text h1 { font-size: 32px; }
         }
     </style>
 </head>
@@ -284,25 +372,102 @@
 
     <!-- নেভিগেশন বার -->
     <header>
-        <div class="logo">আমার পোর্টফোলিও</div>
+        <div class="logo">Siam Mirza | KPI</div>
         <nav>
             <a href="#home">হোম</a>
-            <a href="#gallery">অ্যানিমেশন গ্যালারি</a>
-            <a href="#about">আমার সম্পর্কে</a>
-            <a href="#contact">যোগাযোগ</a>
+            <a href="#gallery">গ্যালারি</a>
+            <a href="#about">সম্পর্কে</a>
+            <a href="#user-login" class="nav-btn btn-user" style="color:#0f172a;">User Login</a>
+            <a href="#admin-login" class="nav-btn btn-admin" style="color:#0f172a;">Admin Login</a>
         </nav>
     </header>
 
     <!-- হিরো সেকশন -->
     <section id="home" class="hero">
         <div class="hero-text">
-            <h1>স্বাগতম! আমি একজন <span>ওয়েব ডিজাইনার</span></h1>
-            <p>আমি আধুনিক, রেসপন্সিভ এবং আকর্ষণীয় অ্যানিমেশনযুক্ত ওয়েবসাইট তৈরি করি। নিচে স্ক্রল করে আমার কাজের নমুনা দেখুন।</p>
-            <a href="#gallery" class="btn">অ্যানিমেশন দেখুন</a>
+            <h1>স্বাগতম! আমি <span>Siam Mirza</span></h1>
+            <p>Kushtia Polytechnic Institute — আধুনিক, রেসপন্সিভ এবং আকর্ষণীয় অ্যানিমেশনযুক্ত ওয়েবসাইট।</p>
+            <a href="#user-login" class="btn">User তথ্য যোগ করুন</a>
         </div>
         <div class="hero-img">
-            <!-- এখানে আপনার নিজের ছবি বা GIF এর লিংক দিতে পারেন -->
-            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="ভাসমান অ্যানিমেটেড ছবি">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Siam Mirza">
+        </div>
+    </section>
+
+    <!-- User Login / Data Submit Section -->
+    <section id="user-login">
+        <h2 class="section-title">User <span>Login ও তথ্য জমা</span></h2>
+        <div class="form-box">
+            <p style="text-align:center; color:#94a3b8; margin-bottom:20px; font-size:14px;">
+                এখানে আপনার নাম, রোল, ফোন নম্বর এবং ছবি যোগ করুন। নিরাপত্তার জন্য আপনার জমা দেওয়া তথ্য আপনি নিজে দেখতে পারবেন না, শুধুমাত্র <strong>Admin</strong> দেখতে পারবেন।
+            </p>
+            <form id="userDataForm">
+                <div class="form-group">
+                    <label for="uName">নাম (Name)</label>
+                    <input type="text" id="uName" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+                </div>
+                <div class="form-group">
+                    <label for="uRoll">রোল নম্বর (Roll Number)</label>
+                    <input type="text" id="uRoll" placeholder="যেমন: 123456" required>
+                </div>
+                <div class="form-group">
+                    <label for="uPhone">ফোন নম্বর (Phone Number)</label>
+                    <input type="tel" id="uPhone" placeholder="যেমন: 017XXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label for="uPic">ছবি আপলোড করুন (Picture)</label>
+                    <input type="file" id="uPic" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">তথ্য সাবমিট করুন</button>
+            </form>
+            <p id="userSuccessMsg" style="display:none; color:#4ade80; text-align:center; margin-top:15px; font-weight:bold;"></p>
+        </div>
+    </section>
+
+    <!-- Admin Login Section -->
+    <section id="admin-login">
+        <h2 class="section-title">Admin <span style="color:#f59e0b;">Login</span></h2>
+        
+        <!-- লগইন ফর্ম -->
+        <div class="form-box" id="adminLoginBox">
+            <p style="text-align:center; color:#94a3b8; margin-bottom:15px; font-size:13px;">
+                (ডেমো Username: <strong>admin</strong> | Password: <strong>1234</strong>)
+            </p>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminUser">Admin Username</label>
+                    <input type="text" id="adminUser" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPass">Admin Password</label>
+                    <input type="password" id="adminPass" placeholder="••••" required>
+                </div>
+                <button type="submit" class="btn btn-admin" style="width: 100%; background:#f59e0b; color:#0f172a;">Admin লগইন</button>
+            </form>
+            <p id="adminErrorMsg" style="display:none; color:#f87171; text-align:center; margin-top:12px;"></p>
+        </div>
+
+        <!-- অ্যাডমিন ড্যাশবোর্ড (লগইন করার পর দেখাবে) -->
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h3 style="color:#f59e0b;">সকল ইউজারের তালিকা (শুধুমাত্র Admin-এর জন্য)</h3>
+                <button class="btn-logout" onclick="adminLogout()">লগআউট</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ছবি</th>
+                        <th>নাম</th>
+                        <th>রোল নম্বর</th>
+                        <th>ফোন নম্বর</th>
+                        <th>অ্যাকশন</th>
+                    </tr>
+                </thead>
+                <tbody id="userDataTableBody">
+                    <!-- জাভাস্ক্রিপ্ট দিয়ে ডাটা এখানে বসবে -->
+                </tbody>
+            </table>
+            <p id="noDataMsg" style="text-align:center; color:#94a3b8; padding:20px; display:none;">এখনো কোনো ইউজার তথ্য জমা দেয়নি।</p>
         </div>
     </section>
 
@@ -334,10 +499,125 @@
     <section id="about">
         <h2 class="section-title">আমার <span>সম্পর্কে</span></h2>
         <div class="about-box">
-            <p>আমি HTML, CSS এবং JavaScript দিয়ে দ্রুতগতির ও সুন্দর ওয়েবসাইট তৈরি করতে ভালোবাসি। সাধারণ ছবিকে CSS অ্যানিমেশনের মাধ্যমে প্রাণবন্ত করে তোলাই আমার কাজের অন্যতম বৈশিষ্ট্য।</p>
+            <p>আমি Siam Mirza, <strong>Kushtia Polytechnic Institute</strong>-এর একজন শিক্ষার্থী। HTML, CSS এবং JavaScript দিয়ে দ্রুতগতির ও সুন্দর ওয়েবসাইট তৈরি করতে ভালোবাসি।</p>
         </div>
     </section>
 
-    <!-- যোগাযোগ ফর্ম -->
-    <section id="contact">
-        <h2 class="section-title">যোগ
+    <!-- ফুটার -->
+    <footer>
+        <p>© ২০২৬ Siam Mirza - Kushtia Polytechnic Institute। সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+    <!-- জাভাস্ক্রিপ্ট লজিক -->
+    <script>
+        // ইউজার তথ্য সাবমিট করা (localStorage-এ সেভ হবে)
+        document.getElementById('userDataForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('uName').value;
+            const roll = document.getElementById('uRoll').value;
+            const phone = document.getElementById('uPhone').value;
+            const fileInput = document.getElementById('uPic');
+            const file = fileInput.files[0];
+
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const newUser = {
+                    id: Date.now(),
+                    name: name,
+                    roll: roll,
+                    phone: phone,
+                    picture: event.target.result // ছবিটি Base64 ফরম্যাটে সেভ হবে
+                };
+
+                // আগের ডাটা নিয়ে নতুন ডাটা যোগ করা
+                let users = JSON.parse(localStorage.getItem('kpi_users')) || [];
+                users.push(newUser);
+                localStorage.setItem('kpi_users', JSON.stringify(users));
+
+                // ফর্ম রিসেট করা এবং শুধু সফল বার্তা দেখানো (ডাটা দেখানো হবে না)
+                document.getElementById('userDataForm').reset();
+                const msg = document.getElementById('userSuccessMsg');
+                msg.style.display = 'block';
+                msg.innerText = 'ধন্যবাদ ' + name + '! আপনার তথ্য সফলভাবে Admin-এর কাছে জমা হয়েছে।';
+
+                setTimeout(() => {
+                    msg.style.display = 'none';
+                }, 5000);
+
+                // অ্যাডমিন আগে থেকেই লগইন থাকলে টেবিল আপডেট করা
+                if (document.getElementById('adminPanel').style.display === 'block') {
+                    loadUsersForAdmin();
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // অ্যাডমিন লগইন চেক
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+            const err = document.getElementById('adminErrorMsg');
+
+            if (user === 'admin' && pass === '1234') {
+                err.style.display = 'none';
+                document.getElementById('adminLoginBox').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                loadUsersForAdmin();
+            } else {
+                err.style.display = 'block';
+                err.innerText = 'ভুল Username অথবা Password! আবার চেষ্টা করুন।';
+            }
+        });
+
+        // অ্যাডমিন প্যানেলে সব ইউজার ডাটা দেখানো
+        function loadUsersForAdmin() {
+            const tbody = document.getElementById('userDataTableBody');
+            const noDataMsg = document.getElementById('noDataMsg');
+            const users = JSON.parse(localStorage.getItem('kpi_users')) || [];
+
+            tbody.innerHTML = '';
+
+            if (users.length === 0) {
+                noDataMsg.style.display = 'block';
+                return;
+            } else {
+                noDataMsg.style.display = 'none';
+            }
+
+            users.forEach(user => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${user.picture}" alt="${user.name}"></td>
+                    <td>${user.name}</td>
+                    <td>${user.roll}</td>
+                    <td>${user.phone}</td>
+                    <td><button class="btn-delete" onclick="deleteUser(${user.id})">ডিলিট</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // অ্যাডমিন কর্তৃক ইউজার ডিলিট করা
+        function deleteUser(id) {
+            if (confirm('আপনি কি নিশ্চিত যে এই তথ্যটি ডিলিট করতে চান?')) {
+                let users = JSON.parse(localStorage.getItem('kpi_users')) || [];
+                users = users.filter(user => user.id !== id);
+                localStorage.setItem('kpi_users', JSON.stringify(users));
+                loadUsersForAdmin();
+            }
+        }
+
+        // অ্যাডমিন লগআউট
+        function adminLogout() {
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('adminLoginBox').style.display = 'block';
+            document.getElementById('adminLoginForm').reset();
+        }
+    </script>
+
+</body>
+</html>
