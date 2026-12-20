@@ -1,487 +1,282 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siam Mirza — Programmer & Portfolio</title>
+  <title>লাইভ আবহাওয়া ও সময় — কুষ্টিয়া, সিরাজগঞ্জ, ঢাকা</title>
   <style>
     :root {
-      --bg: #0f1318;
-      --surface: rgba(20, 26, 34, 0.84);
-      --surface-strong: rgba(26, 34, 45, 0.94);
-      --text: #eef2f6;
-      --muted: #a6b3c2;
-      --accent: #d8a25e;
-      --accent-soft: rgba(216, 162, 94, 0.16);
-      --border: rgba(238, 242, 246, 0.12);
+      --bg-1: #070d1a;
+      --bg-2: #0f1c33;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text: #eef4ff;
+      --muted: #9eb1d1;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html, body {
-      min-height: 100%;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+    body {
+      min-height: 100vh;
+      font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
       color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* Permanently locked background layer */
-    .bg-lock-wrap {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      user-select: none;
-      overflow: hidden;
-    }
-
-    #lockedBgImg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      filter: brightness(0.45) contrast(1.08) saturate(0.9);
-      display: block;
-    }
-
-    .bg-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
       background:
-        radial-gradient(circle at 20% 15%, rgba(216, 162, 94, 0.14), transparent 45%),
-        linear-gradient(180deg, rgba(15, 19, 24, 0.65) 0%, rgba(15, 19, 24, 0.92) 100%);
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.14), transparent 42%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      padding: 28px 18px 48px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(15, 19, 24, 0.78);
-      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
-    .nav {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 14px 20px;
+    h1 {
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button, .pill {
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    button.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .city-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .district-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      white-space: nowrap;
+    }
+
+    .badge.fallback {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .clock-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .clock-time {
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .clock-date {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .weather-main {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
-    .brand {
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: var(--accent);
+    .temp {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      font-size: 0.85rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    button {
-      cursor: pointer;
-      font: inherit;
-      color: var(--text);
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-
-    button:hover { border-color: var(--accent); }
-    button:active { transform: scale(0.98); }
-
-    main {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 40px 20px 80px;
-      display: grid;
-      gap: 28px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-      backdrop-filter: blur(10px);
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
-      line-height: 1.15;
-      margin-bottom: 8px;
-    }
-
-    .role {
-      color: var(--accent);
+    .condition {
+      font-size: 1rem;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 4px;
     }
 
-    .quote {
-      border-left: 3px solid var(--accent);
-      padding: 10px 16px;
-      background: var(--accent-soft);
-      border-radius: 0 12px 12px 0;
-      margin: 14px 0 18px;
-      color: var(--text);
+    .feels {
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
-    .grid-2 {
+    .meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 0.88rem;
     }
 
-    .dossier-item {
-      padding: 14px 16px;
+    .meta-item {
+      padding: 10px 12px;
       border-radius: 12px;
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    .label { font-size: 0.8rem; color: var(--muted); }
-    .val { font-weight: 600; word-break: break-word; }
-
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .filters button.active {
-      background: var(--accent);
-      color: #12151a;
-      border-color: var(--accent);
-      font-weight: 700;
+    .meta-label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: block;
+      margin-bottom: 2px;
     }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
-    }
-
-    .project {
-      padding: 18px;
-      border-radius: 14px;
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      display: grid;
-      gap: 10px;
-    }
-
-    form { display: grid; gap: 12px; }
-    input, textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(12, 16, 22, 0.85);
-      color: var(--text);
-      font: inherit;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      max-width: 520px;
-      width: 100%;
-      background: #151b23;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--accent);
-      color: #111419;
-      font-weight: 700;
-      padding: 10px 16px;
-      border-radius: 10px;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: 0.2s;
-      pointer-events: none;
-      z-index: 60;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
-  <div class="bg-lock-wrap" aria-hidden="true">
-    <img id="lockedBgImg" alt="" />
-  </div>
-  <div class="bg-scrim" aria-hidden="true"></div>
-
-  <header>
-    <div class="nav">
-      <div class="brand">SIAM MIRZA</div>
-      <div class="nav-right">
-        <span class="pill" id="dhakaClock">Dhaka --:--:--</span>
-        <button type="button" id="langBtn">বাং</button>
+  <div class="container">
+    <header>
+      <div>
+        <h1>লাইভ তাপমাত্রা ও সময়</h1>
+        <p class="subtitle">কুষ্টিয়া, সিরাজগঞ্জ ও ঢাকা — এশিয়া/ঢাকা সময় অঞ্চল</p>
       </div>
+      <div class="controls">
+        <button id="btnC" class="active" type="button">°C</button>
+        <button id="btnF" type="button">°F</button>
+        <button id="btnRefresh" type="button">রিফ্রেশ</button>
+        <button id="btnAuto" class="active" type="button">অটো-রিফ্রেশ: চালু</button>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <span id="statusText">তথ্য লোড হচ্ছে...</span>
+      <span id="lastUpdated">সর্বশেষ আপডেট: --</span>
     </div>
-  </header>
 
-  <main>
-    <section class="card hero">
-      <h1 id="heroName">Siam Mirza</h1>
-      <div class="role" id="heroRole">Programmer · Kushtia Polytechnic Institute</div>
-      <blockquote class="quote" id="heroQuote">
-        “Discipline beats fleeting motivation. Write clean logic, debug patiently, and ship systems that endure.”
-      </blockquote>
-      <p id="heroSummary">
-        Focused on practical software engineering, Python automation, and structured web interfaces.
-      </p>
-    </section>
-
-    <section class="card">
-      <h2 id="dossierTitle" style="margin-bottom: 14px;">Profile Dossier</h2>
-      <div class="grid-2">
-        <div class="dossier-item">
-          <div><div class="label" id="lblInst">Institution</div><div class="val">Kushtia Polytechnic Institute</div></div>
-        </div>
-        <div class="dossier-item">
-          <div><div class="label" id="lblFather">Father's Name</div><div class="val">Monirul Mirza</div></div>
-        </div>
-        <div class="dossier-item">
-          <div><div class="label" id="lblMother">Mother's Name</div><div class="val">Momtaz Begum</div></div>
-        </div>
-        <div class="dossier-item">
-          <div><div class="label">Gmail</div><div class="val">siamislam43211@gmail.com</div></div>
-          <button type="button" data-copy="siamislam43211@gmail.com">Copy</button>
-        </div>
-        <div class="dossier-item">
-          <div><div class="label" id="lblContact">Contact / Nagad</div><div class="val">01766852049</div></div>
-          <button type="button" data-copy="01766852049">Copy</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2 id="projectsTitle" style="margin-bottom: 12px;">Skills & Projects</h2>
-      <div class="filters" id="filterBar">
-        <button type="button" class="active" data-filter="all">All</button>
-        <button type="button" data-filter="python">Python</button>
-        <button type="button" data-filter="web">Web</button>
-      </div>
-      <div class="projects" id="projectGrid"></div>
-    </section>
-
-    <section class="card">
-      <h2 id="contactTitle" style="margin-bottom: 12px;">Direct Inquiry</h2>
-      <form id="inquiryForm">
-        <input id="inqName" type="text" placeholder="Your Name" required />
-        <textarea id="inqMsg" rows="3" placeholder="Project details or message..." required></textarea>
-        <button type="submit" id="sendBtn">Draft Email via Mail Client</button>
-      </form>
-    </section>
-  </main>
-
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <h3 id="modalTitle"></h3>
-      <p id="modalDesc" style="color: var(--muted);"></p>
-      <button type="button" id="closeModal">Close</button>
-    </div>
+    <main id="cardsGrid" class="grid"></main>
   </div>
-
-  <div class="toast" id="toast"></div>
 
   <script>
-    // Replace LOCKED_BG_SRC with a base64 data URI (e.g. data:image/jpeg;base64,...) or hosted image URL
-    const LOCKED_BG_SRC =
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#141c26"/>
-              <stop offset="55%" stop-color="#1f2936"/>
-              <stop offset="100%" stop-color="#3a2c1d"/>
-            </linearGradient>
-          </defs>
-          <rect width="1600" height="900" fill="url(#g)"/>
-          <circle cx="1220" cy="220" r="280" fill="#d8a25e" fill-opacity="0.09"/>
-          <circle cx="320" cy="720" r="340" fill="#5e8fd8" fill-opacity="0.08"/>
-        </svg>`
-      );
-
-    const bgImg = document.getElementById("lockedBgImg");
-    function enforceLockedBackground() {
-      if (!bgImg) return;
-      if (bgImg.getAttribute("src") !== LOCKED_BG_SRC) {
-        bgImg.setAttribute("src", LOCKED_BG_SRC);
-      }
-      bgImg.style.pointerEvents = "none";
-      bgImg.style.userSelect = "none";
-      bgImg.style.objectFit = "cover";
-      bgImg.style.objectPosition = "center 20%";
-    }
-    enforceLockedBackground();
-    new MutationObserver(enforceLockedBackground).observe(bgImg, {
-      attributes: true,
-      attributeFilter: ["src", "style", "class"]
-    });
-    setInterval(enforceLockedBackground, 2000);
-
-    const PROJECTS = [
-      { id: 1, cat: "python", title: "CLI Utilities & Generators", desc: "Modular Python scripts for password generation, grading logic, and automation." },
-      { id: 2, cat: "web", title: "Student Data Portal", desc: "Role-aware browser portal prototype with photo upload and structured records." },
-      { id: 3, cat: "web", title: "Editorial Portfolio Engine", desc: "Single-file bilingual portfolio with instant copy actions and Dhaka live clock." }
+    const CITIES = [
+      { id: "kushtia", name: "কুষ্টিয়া", note: "খুলনা বিভাগ", lat: 23.9013, lon: 89.1205, fallbackTemp: 21, fallbackFeels: 20, fallbackHumidity: 68, fallbackWind: 8, fallbackCode: 1 },
+      { id: "sirajganj", name: "সিরাজগঞ্জ", note: "রাজশাহী বিভাগ", lat: 24.4533, lon: 89.7006, fallbackTemp: 20, fallbackFeels: 19, fallbackHumidity: 71, fallbackWind: 9, fallbackCode: 2 },
+      { id: "dhaka", name: "ঢাকা", note: "ঢাকা বিভাগ", lat: 23.8103, lon: 90.4125, fallbackTemp: 23, fallbackFeels: 22, fallbackHumidity: 64, fallbackWind: 10, fallbackCode: 1 }
     ];
 
-    const I18N = {
-      en: {
-        toggle: "বাং",
-        role: "Programmer · Kushtia Polytechnic Institute",
-        quote: "“Discipline beats fleeting motivation. Write clean logic, debug patiently, and ship systems that endure.”",
-        summary: "Focused on practical software engineering, Python automation, and structured web interfaces.",
-        dossier: "Profile Dossier",
-        inst: "Institution",
-        father: "Father's Name",
-        mother: "Mother's Name",
-        contact: "Contact / Nagad",
-        projects: "Skills & Projects",
-        contactTitle: "Direct Inquiry",
-        send: "Draft Email via Mail Client",
-        copied: "Copied to clipboard"
-      },
-      bn: {
-        toggle: "EN",
-        role: "প্রোগ্রামার · কুষ্টিয়া পলিটেকনিক ইনস্টিটিউট",
-        quote: "“ক্ষণস্থায়ী মোটিভেশনের চেয়ে শৃঙ্খলা বড়। পরিষ্কার লজিক লিখুন, ধৈর্য ধরে ডিবাগ করুন।”",
-        summary: "ব্যবহারিক সফটওয়্যার ইঞ্জিনিয়ারিং, পাইথন অটোমেশন ও গোছানো ওয়েব ইন্টারফেসে আগ্রহী।",
-        dossier: "প্রোফাইল তথ্য",
-        inst: "প্রতিষ্ঠান",
-        father: "পিতার নাম",
-        mother: "মাতার নাম",
-        contact: "যোগাযোগ / নগদ",
-        projects: "স্কিল ও প্রজেক্ট",
-        contactTitle: "সরাসরি যোগাযোগ",
-        send: "মেইল অ্যাপে ড্রাফট খুলুন",
-        copied: "কপি হয়েছে"
-      }
+    const WEATHER_CODES = {
+      0: "পরিষ্কার আকাশ",
+      1: "প্রায় পরিষ্কার",
+      2: "আংশিক মেঘলা",
+      3: "মেঘলা",
+      45: "কুয়াশাচ্ছন্ন",
+      48: "ঘন কুয়াশা",
+      51: "হালকা গুঁড়ি বৃষ্টি",
+      61: "হালকা বৃষ্টি",
+      63: "মাঝারি বৃষ্টি",
+      80: "বৃষ্টিপাত",
+      95: "বজ্রসহ বৃষ্টি"
     };
 
-    let lang = "en";
-    let activeFilter = "all";
+    const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    const toBn = (val) => String(val).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
 
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove("show"), 1800);
-    }
+    let unit = "C";
+    let autoRefresh = true;
+    let refreshTimer = null;
+    let weatherState = {};
 
-    function renderProjects() {
-      const grid = document.getElementById("projectGrid");
-      const list = activeFilter === "all" ? PROJECTS : PROJECTS.filter(p => p.cat === activeFilter);
-      grid.innerHTML = list.map(p => `
-        <article class="project">
-          <strong>${p.title}</strong>
-          <p style="color: var(--muted); font-size: 0.92rem;">${p.desc}</p>
-          <button type="button" onclick="openProject(${p.id})">Inspect</button>
-        </article>
-      `).join("");
-    }
-
-    window.openProject = function(id) {
-      const p = PROJECTS.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("modalTitle").textContent = p.title;
-      document.getElementById("modalDesc").textContent = p.desc;
-      document.getElementById("modalBackdrop").classList.add("open");
-    };
-
-    document.getElementById("closeModal").addEventListener("click", () => {
-      document.getElementById("modalBackdrop").classList.remove("open");
-    });
-
-    document.getElementById("filterBar").addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-filter]");
-      if (!btn) return;
-      activeFilter = btn.dataset.filter;
-      document.querySelectorAll("#filterBar button").forEach(b => b.classList.toggle("active", b === btn));
-      renderProjects();
-    });
-
-    document.querySelectorAll("[data-copy]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const val = btn.getAttribute("data-copy");
-        try { await navigator.clipboard.writeText(val); } catch {}
-        toast(I18N[lang].copied + ": " + val);
-      });
-    });
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      lang = lang === "en" ? "bn" : "en";
-      const t = I18N[lang];
-      document.getElementById("langBtn").textContent = t.toggle;
-      document.getElementById("heroRole").textContent = t.role;
-      document.getElementById("heroQuote").textContent = t.quote;
-      document.getElementById("heroSummary").textContent = t.summary;
-      document.getElementById("dossierTitle").textContent = t.dossier;
-      document.getElementById("lblInst").textContent = t.inst;
-      document.getElementById("lblFather").textContent = t.father;
-      document.getElementById("lblMother").textContent = t.mother;
-      document.getElementById("lblContact").textContent = t.contact;
-      document.getElementById("projectsTitle").textContent = t.projects;
-      document.getElementById("contactTitle").textContent = t.contactTitle;
-      document.getElementById("sendBtn").textContent = t.send;
-    });
-
-    document.getElementById("inquiryForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = encodeURIComponent(document.getElementById("inqName").value.trim());
-      const msg = encodeURIComponent(document.getElementById("inqMsg").value.trim());
-      window.location.href = `mailto:siamislam43211@gmail.com?subject=Inquiry%20from%20${name}&body=${msg}`;
-    });
-
-    function updateClock() {
-      const now = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Dhaka", hour12: false });
-      document.getElementById("dhakaClock").textContent = `Dhaka ${now}`;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-    renderProjects();
-  </script>
-</body>
-</html>
+    const formatTemp = (c) => {
+      if (c === null || c === undefined || Number.isNaN(c)) return "--";
+      const val = unit === "C" ? Math.round(c) : Math.round((c * 9) / 5 + 32);
+      return `${toBn(val)}°${unit === "C" ? "সে." : "ফা."}`;
