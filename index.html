@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siam Mirza - Kushtia Polytechnic Institute</title>
     <style>
-        /* বেসিক রিসেট এবং ফন্ট */
         * {
             margin: 0;
             padding: 0;
@@ -20,7 +19,6 @@
             line-height: 1.6;
         }
 
-        /* নেভিগেশন বার */
         header {
             background: rgba(15, 23, 42, 0.95);
             backdrop-filter: blur(10px);
@@ -81,7 +79,6 @@
         }
         .btn-admin:hover { background: #d97706; }
 
-        /* হিরো সেকশন */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -131,7 +128,6 @@
             transform: translateY(-3px);
         }
 
-        /* ভাসমান অ্যানিমেটেড ছবি */
         .hero-img {
             flex: 1;
             min-width: 280px;
@@ -154,7 +150,6 @@
             50% { transform: translateY(-20px); }
         }
 
-        /* সাধারণ সেকশন স্টাইল */
         section {
             padding: 80px 8%;
         }
@@ -170,7 +165,6 @@
             color: #38bdf8;
         }
 
-        /* অ্যানিমেশন গ্যালারি */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -224,7 +218,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* লগইন এবং ফর্ম বক্স */
         .form-box {
             max-width: 550px;
             margin: 0 auto;
@@ -261,7 +254,6 @@
             border-color: #38bdf8;
         }
 
-        /* অ্যাডমিন ড্যাশবোর্ড টেবিল */
         .admin-panel {
             display: none;
             max-width: 1000px;
@@ -327,7 +319,6 @@
             cursor: pointer;
         }
 
-        /* আমার সম্পর্কে */
         .about-box {
             background: #1e293b;
             padding: 35px;
@@ -343,7 +334,6 @@
             font-size: 17px;
         }
 
-        /* ফুটার */
         footer {
             text-align: center;
             padding: 25px;
@@ -352,7 +342,6 @@
             border-top: 1px solid #1e293b;
         }
 
-        /* মোবাইল রেসপন্সিভ */
         @media (max-width: 768px) {
             header {
                 flex-direction: column;
@@ -370,7 +359,6 @@
 </head>
 <body>
 
-    <!-- নেভিগেশন বার -->
     <header>
         <div class="logo">Siam Mirza | KPI</div>
         <nav>
@@ -382,7 +370,6 @@
         </nav>
     </header>
 
-    <!-- হিরো সেকশন -->
     <section id="home" class="hero">
         <div class="hero-text">
             <h1>স্বাগতম! আমি <span>Siam Mirza</span></h1>
@@ -394,7 +381,6 @@
         </div>
     </section>
 
-    <!-- User Login / Data Submit Section -->
     <section id="user-login">
         <h2 class="section-title">User <span>Login ও তথ্য জমা</span></h2>
         <div class="form-box">
@@ -424,27 +410,24 @@
         </div>
     </section>
 
-    <!-- Admin Login Section -->
     <section id="admin-login">
         <h2 class="section-title">Admin <span style="color:#f59e0b;">Login</span></h2>
         
-        <!-- লগইন ফর্ম -->
         <div class="form-box" id="adminLoginBox">
             <form id="adminLoginForm">
                 <div class="form-group">
                     <label for="adminUser">Admin Username</label>
-                    <input type="text" id="adminUser" placeholder="Username লিখুন" required>
+                    <input type="text" id="adminUser" placeholder="admin" autocapitalize="off" autocomplete="username" required>
                 </div>
                 <div class="form-group">
                     <label for="adminPass">Admin Password</label>
-                    <input type="password" id="adminPass" placeholder="Password লিখুন" required>
+                    <input type="password" id="adminPass" placeholder="123456" autocomplete="current-password" required>
                 </div>
                 <button type="submit" class="btn btn-admin" style="width: 100%; background:#f59e0b; color:#0f172a;">Admin লগইন</button>
             </form>
             <p id="adminErrorMsg" style="display:none; color:#f87171; text-align:center; margin-top:12px;"></p>
         </div>
 
-        <!-- অ্যাডমিন ড্যাশবোর্ড (লগইন করার পর দেখাবে) -->
         <div class="admin-panel" id="adminPanel">
             <div class="admin-header">
                 <h3 style="color:#f59e0b;">সকল ইউজারের তালিকা (শুধুমাত্র Admin-এর জন্য)</h3>
@@ -460,15 +443,12 @@
                         <th>অ্যাকশন</th>
                     </tr>
                 </thead>
-                <tbody id="userDataTableBody">
-                    <!-- জাভাস্ক্রিপ্ট দিয়ে ডাটা এখানে বসবে -->
-                </tbody>
+                <tbody id="userDataTableBody"></tbody>
             </table>
             <p id="noDataMsg" style="text-align:center; color:#94a3b8; padding:20px; display:none;">এখনো কোনো ইউজার তথ্য জমা দেয়নি।</p>
         </div>
     </section>
 
-    <!-- অ্যানিমেশন গ্যালারি -->
     <section id="gallery">
         <h2 class="section-title">অ্যানিমেশন <span>গ্যালারি</span></h2>
         <div class="gallery-grid">
@@ -492,7 +472,6 @@
         </div>
     </section>
 
-    <!-- আমার সম্পর্কে -->
     <section id="about">
         <h2 class="section-title">আমার <span>সম্পর্কে</span></h2>
         <div class="about-box">
@@ -500,19 +479,9 @@
         </div>
     </section>
 
-    <!-- ফুটার -->
     <footer>
         <p>© ২০২৬ Siam Mirza - Kushtia Polytechnic Institute। সর্বস্বত্ব সংরক্ষিত।</p>
     </footer>
 
-    <!-- জাভাস্ক্রিপ্ট লজিক -->
     <script>
-        // ইউজার তথ্য সাবমিট করা (localStorage-এ সেভ হবে)
-        document.getElementById('userDataForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const name = document.getElementById('uName').value;
-            const roll = document.getElementById('uRoll').value;
-            const phone = document.getElementById('uPhone').value;
-            const fileInput = document.getElementById('uPic');
-            const file = fileInput.files
+        document.getElementById('userDataForm').addEvent
