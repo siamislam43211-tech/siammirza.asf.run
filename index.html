@@ -1017,3 +1017,24 @@
   </script>
 </body>
 </html>
+
+<div id="demoPayFields">
+  <div class="notice">
+    <strong>Nagad (Manual/Demo):</strong> <code>01766852049</code> নম্বরে ৳২০ পাঠিয়ে (Send Money/Payment) নিচে TrxID দিন। এটি অটো-ভেরিফাইড লাইভ পেমেন্ট নয়—শুধু ডেমো/ম্যানুয়াল রেকর্ড।
+  </div>
+  <div class="field">
+    <label>Nagad Number</label>
+    <div style="display:flex; gap:6px;">
+      <input type="text" value="01766852049" readonly />
+      <button type="button" class="btn" id="copyNagadBtn">Copy</button>
+    </div>
+  </div>
+  <div class="field">
+    <label>TrxID / Reference</label>
+    <div style="display:flex; gap:6px;">
+      <input id="inpTrx" type="text" placeholder="যেমন: 9AB12CD34" />
+      <button type="button" class="btn" id="autoTrxBtn">Demo</button>
+    </div>
+  </div>
+</div>
+
