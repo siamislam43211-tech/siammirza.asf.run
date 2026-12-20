@@ -1,461 +1,1019 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Siam Mirza - Kushtia Polytechnic Institute</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ঘোড়ার ডিম — Billboard Takeover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid #334155;
-      padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
-    .logo { color: #38bdf8; font-weight: 700; font-size: 19px; }
-    nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    nav a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 7px; font-size: 14px; font-weight: 600; }
-    .nav-u { background: #38bdf8; color: #0f172a; }
-    .nav-a { background: #f59e0b; color: #0f172a; }
-
-    .hero {
-      max-width: 1020px; margin: 0 auto; padding: 48px 6% 24px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 32px; align-items: center;
-    }
-    .hero h1 { font-size: clamp(30px, 5vw, 44px); margin-bottom: 10px; }
-    .hero h1 span { color: #38bdf8; }
-    .hero p { color: #94a3b8; font-size: 17px; margin-bottom: 18px; }
-    .hero-img { display: flex; justify-content: center; }
-    .hero-img img {
-      width: 260px; height: 260px; border-radius: 50%; object-fit: cover;
-      border: 4px solid #38bdf8; box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
-      animation: float 3.2s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-14px); }
+    :root {
+      --bg-dark: #141923;
+      --slate: #223044;
+      --yellow: #f4c815;
+      --red: #b83227;
+      --blue: #1d5fa7;
+      --paper: #f3efe4;
+      --ink: #171717;
+      --muted: #5a5a52;
+      --radius: 14px;
     }
 
-    section { padding: 40px 6%; max-width: 1020px; margin: 0 auto; }
-    h2, h3 { margin-bottom: 12px; }
-    .card {
-      background: #1e293b; border: 1px solid #334155; border-radius: 12px;
-      padding: 24px; max-width: 540px; margin: 0 auto;
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-dark);
+      color: #fff;
+      font-family: "Hind Siliguri", "Space Grotesk", system-ui, sans-serif;
     }
-    .panel {
-      display: none; background: #1e293b; border: 1px solid #f59e0b;
-      border-radius: 12px; padding: 24px; margin-top: 16px;
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--paper);
+      color: var(--ink);
+      border-bottom: 3px solid var(--ink);
     }
-    label { display: block; margin: 12px 0 6px; font-size: 14px; color: #cbd5e1; }
-    input {
-      width: 100%; padding: 11px 12px; border-radius: 8px;
-      border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
     }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    button {
-      border: 0; border-radius: 8px; padding: 11px 16px;
-      font-weight: 700; font-size: 14px; cursor: pointer;
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
     }
-    .btn-amber { background: #f59e0b; color: #0f172a; width: 100%; margin-top: 14px; }
-    .btn-sky { background: #38bdf8; color: #0f172a; }
-    .btn-gray { background: #475569; color: #fff; }
-    .btn-red { background: #ef4444; color: #fff; padding: 6px 12px; }
-    .msg { margin-top: 12px; font-size: 14px; min-height: 20px; }
-    .err { color: #fca5a5; }
-    .ok { color: #4ade80; }
-    .pass-box {
-      display: none; margin: 16px 0; padding: 16px;
-      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    .lang-toggle {
+      display: inline-flex;
+      background: #121212;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
     }
-    .table-wrap { overflow-x: auto; margin-top: 16px; }
-    table { width: 100%; border-collapse: collapse; min-width: 560px; }
-    th, td { padding: 10px; border-bottom: 1px solid #334155; text-align: left; }
-    th { background: #0f172a; color: #f59e0b; }
-    td img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
-    footer { text-align: center; padding: 24px; color: #94a3b8; border-top: 1px solid #1e293b; font-size: 14px; }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .lang-btn.active {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .board-frame {
+      position: relative;
+      background: linear-gradient(180deg, #324359, #202b3b);
+      border: 4px solid #0e1218;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.45);
+    }
+    .rivet {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #9aa5b4;
+      border: 2px solid #2b333e;
+    }
+    .rivet.tl { top: 8px; left: 8px; }
+    .rivet.tr { top: 8px; right: 8px; }
+    .rivet.bl { bottom: 8px; left: 8px; }
+    .rivet.br { bottom: 8px; right: 8px; }
+
+    .poster {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 18px 16px;
+      text-align: center;
+      border: 2px solid #c9c1ad;
+    }
+    .poster h1 {
+      margin: 0;
+      color: var(--red);
+      font-size: 2.2rem;
+      line-height: 1.1;
+    }
+    .poster .sub {
+      margin: 6px 0 14px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .mugshot {
+      position: relative;
+      max-width: 290px;
+      margin: 0 auto 12px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .mugshot img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      background: #e6e3da;
+    }
+    .wanted-tag {
+      position: absolute;
+      top: 16px;
+      right: -8px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      padding: 4px 12px;
+      transform: rotate(10deg);
+      border: 2px solid #fff;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .case-box {
+      background: #e5e7eb;
+      color: var(--ink);
+      padding: 8px;
+      border-radius: 4px;
+      margin-top: 8px;
+      font-weight: 700;
+    }
+    .owner-card {
+      margin-top: 12px;
+      background: #e6e1d3;
+      border: 2px solid #b5ad98;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .sign {
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+      font-weight: 700;
+      border: 3px solid #121212;
+      box-shadow: 0 6px 0 #121212;
+      cursor: pointer;
+      width: 100%;
+      color: #fff;
+    }
+    .sign.blue { background: var(--blue); cursor: default; }
+    .sign.red { background: var(--red); font-size: 1.15rem; }
+    .sign.yellow { background: var(--yellow); color: var(--ink); font-size: 1.1rem; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .stat-tile {
+      border-radius: 10px;
+      padding: 14px 8px;
+      text-align: center;
+      border: 3px solid #121212;
+      font-weight: 700;
+    }
+    .stat-tile .num { font-size: 1.8rem; line-height: 1.1; }
+    .stat-tile.y { background: var(--yellow); color: var(--ink); }
+    .stat-tile.b { background: var(--blue); color: #fff; }
+    .stat-tile.r { background: var(--red); color: #fff; }
+
+    .tarp {
+      background: var(--blue);
+      border: 3px solid #0e2c4f;
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .steps-section {
+      background: var(--slate);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      border: 3px solid #0f1621;
+    }
+    .steps-section h2 {
+      margin: 0 0 14px;
+      text-align: center;
+      font-size: 1.7rem;
+    }
+    .step-row {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid #121212;
+    }
+    .step-no {
+      background: #121212;
+      color: var(--yellow);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+    .step-text {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+
+    .yellow-hero {
+      background: var(--yellow);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 28px 18px;
+      text-align: center;
+      border: 3px solid #121212;
+    }
+    .yellow-hero .outline-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(23,23,23,.45);
+    }
+    .yellow-hero p { font-size: 1.35rem; font-weight: 700; margin: 12px 0 18px; }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .history-item {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: #0d1016;
+      padding: 24px 16px;
+      text-align: center;
+      border-top: 3px solid #252c3a;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .footer-links button {
+      background: none;
+      border: 0;
+      color: #e5e7eb;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 14px;
+      border: 3px solid var(--ink);
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h3 { margin: 0 0 10px; font-size: 1.3rem; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.9rem; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+    .btn {
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn.primary { background: var(--red); color: #fff; }
+    .btn.yellow { background: var(--yellow); }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      padding: 8px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #e5e1d5;
+      color: var(--ink);
+    }
+    .mode-btn.active {
+      background: var(--ink);
+      color: var(--yellow);
+    }
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .pay-tab {
+      padding: 8px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      color: var(--ink);
+    }
+    .pay-tab.active { background: var(--blue); color: #fff; }
+    .notice {
+      background: #fff3cd;
+      border: 2px solid #856404;
+      color: #533f03;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .status-box {
+      background: #eef2ff;
+      border: 2px solid #1d4ed8;
+      color: #1e3a8a;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-top: 10px;
+      display: none;
+      font-weight: 600;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #121212;
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform .25s ease;
+      z-index: 90;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">Siam Mirza | KPI</div>
-    <nav>
-      <a href="#home">হোম</a>
-      <a href="#user-sec" class="nav-u">User Login</a>
-      <a href="#admin-sec" class="nav-a">Admin Login</a>
-    </nav>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">🥚</span>
+      <span data-i18n="brand">ঘোড়ার ডিম</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="bn">বাং</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
   </header>
 
-  <section id="home" class="hero">
-    <div>
-      <h1>স্বাগতম! আমি <span>Siam Mirza</span></h1>
-      <p>Kushtia Polytechnic Institute — ইউজার তথ্য জমা ও অ্যাডমিন প্যানেল।</p>
-      <a href="#user-sec" class="btn-sky" style="display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700;">তথ্য জমা দিন</a>
-    </div>
-    <div class="hero-img">
-      <img src="1000066503.jpg" alt="Siam Mirza">
-    </div>
-  </section>
+  <main class="wrap">
+    <!-- Screen 1: Wanted Billboard -->
+    <section class="board-frame">
+      <span class="rivet tl"></span><span class="rivet tr"></span>
+      <span class="rivet bl"></span><span class="rivet br"></span>
 
-  <section id="user-sec">
-    <div class="card">
-      <h2 style="color:#38bdf8;">User তথ্য জমা</h2>
-      <form id="userForm" onsubmit="return submitUser(event);">
-        <label for="uName">নাম</label>
-        <input id="uName" type="text" required placeholder="আপনার নাম">
-        <label for="uRoll">রোল নম্বর</label>
-        <input id="uRoll" type="text" required placeholder="যেমন: 123456">
-        <label for="uPhone">ফোন নম্বর</label>
-        <input id="uPhone" type="tel" required placeholder="017XXXXXXXX">
-        <label for="uPic">ছবি</label>
-        <input id="uPic" type="file" accept="image/*" required>
-        <button class="btn-sky" type="submit" style="width:100%; margin-top:14px;">সাবমিট করুন</button>
-      </form>
-      <div id="userMsg" class="msg ok"></div>
-    </div>
-  </section>
+      <div class="poster">
+        <h1 data-i18n="wantedTitle">ধরিয়ে দিন</h1>
+        <div class="sub" data-i18n="wantedSub">যেখানেই পাবেন, এঁকে ধরিয়ে দিন</div>
 
-  <section id="admin-sec">
-    <h2 style="text-align:center; color:#f59e0b;">Admin Login</h2>
-
-    <div class="card" id="loginCard">
-      <form id="loginForm" onsubmit="return doLogin(event);">
-        <label for="admUser">Username</label>
-        <input id="admUser" type="text" value="admin" autocapitalize="none" autocomplete="off">
-        <label for="admPass">Password</label>
-        <div class="row">
-          <input id="admPass" type="password" value="123456" autocomplete="off" style="flex:1;">
-          <button type="button" class="btn-gray" onclick="toggleEye()">দেখুন</button>
+        <div class="mugshot">
+          <span class="wanted-tag" data-i18n="fugitiveTag">পলাতক</span>
+          <img id="boardImg" alt="Billboard subject" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='100%25' height='100%25' fill='%231d5fa7'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4c815' font-size='44' font-family='sans-serif'%3E%E0%A6%98%E0%A7%8B%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%B0%20%E0%A6%A1%E0%A6%BF%E0%A6%AE%3C/text%3E%3C/svg%3E" />
+          <div class="case-box" id="boardCase">মামলা নং ০১২৯</div>
         </div>
-        <button type="submit" class="btn-amber" onclick="return doLogin(event);">Admin লগইন</button>
-      </form>
-      <div class="row-between" style="margin-top:12px; font-size:13px; color:#94a3b8;">
-        <span>ডিফল্ট: <b>admin</b> / <b>123456</b></span>
-        <button type="button" class="btn-gray" style="padding:6px 10px; font-size:12px;" onclick="resetAdminPass()">পাসওয়ার্ড রিসেট</button>
-      </div>
-      <div id="loginMsg" class="msg err"></div>
-    </div>
 
-    <div class="panel" id="adminPanel">
-      <div class="row-between">
-        <h3 style="color:#f59e0b; margin:0;">Admin Panel (<span id="count">0</span>)</h3>
-        <div class="row">
-          <button type="button" class="btn-sky" onclick="togglePassBox()">পাসওয়ার্ড পরিবর্তন</button>
-          <button type="button" class="btn-gray" onclick="doLogout()">লগআউট</button>
+        <p id="boardQuote" style="font-weight:700; margin:10px 0;">
+          বিলবোর্ড দখল করুন নিজের ছবি ও কথা দিয়ে।
+        </p>
+
+        <div class="owner-card">
+          <div>
+            <div id="boardOwner" style="font-size:1.1rem;">PoriBazar</div>
+            <div id="boardCaption" style="font-size:.85rem; color:var(--muted);">A Gift By elyas</div>
+          </div>
+          <button class="btn" id="openTakeoverTop" data-i18n="claimShort">দখল নিন →</button>
         </div>
       </div>
+    </section>
 
-      <div class="pass-box" id="passBox">
-        <h3 style="color:#38bdf8; font-size:16px;">নতুন Admin Password সেট করুন</h3>
-        <label for="oldPass">বর্তমান পাসওয়ার্ড</label>
-        <input id="oldPass" type="password" placeholder="বর্তমান পাসওয়ার্ড">
-        <label for="newPass">নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label>
-        <input id="newPass" type="password" placeholder="নতুন পাসওয়ার্ড">
-        <div class="row" style="margin-top:12px;">
-          <button type="button" class="btn-sky" onclick="savePass()">সেভ করুন</button>
-          <button type="button" class="btn-gray" onclick="togglePassBox(false)">বাতিল</button>
-        </div>
-        <div id="passMsg" class="msg"></div>
+    <!-- Screen 2: Timer, CTA, Download, Stats, History -->
+    <section class="board-frame" style="display:grid; gap:10px;">
+      <div class="sign blue">
+        <span data-i18n="timerLabel">পলাতক আছে</span>
+        <span id="timerDisplay">00:05:40</span>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>ছবি</th><th>নাম</th><th>রোল</th><th>ফোন</th><th>অ্যাকশন</th></tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
+      <button class="sign red" id="openTakeoverBtn" data-i18n="ctaPrice">
+        বিলবোর্ড এ নিজের পছন্দের ছবি এবং নাম দিন ৳২০
+      </button>
+
+      <button class="sign yellow" id="downloadPosterBtn" data-i18n="downloadBtn">
+        ↓ ছবি টি ডাউনলোড করুন
+      </button>
+
+      <div class="stats-grid">
+        <div class="stat-tile y">
+          <div class="num" id="statViewers">23</div>
+          <div data-i18n="statViewers">জন দেখছে</div>
+        </div>
+        <div class="stat-tile b">
+          <div class="num" id="statToday">6</div>
+          <div data-i18n="statToday">আজকের দখল</div>
+        </div>
+        <div class="stat-tile r">
+          <div class="num" id="statTotal">50</div>
+          <div data-i18n="statTotal">মোট দখল</div>
+        </div>
+      </div>
+
+      <div class="tarp" data-i18n="prevOwners">আগে যারা ছিল</div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <!-- Screen 3: How to Buy -->
+    <section class="steps-section">
+      <h2 data-i18n="howTitle">ঘোড়ার ডিম কীভাবে কিনবেন</h2>
+      <div class="step-row">
+        <div class="step-no">1</div>
+        <div class="step-text" data-i18n="step1">মাত্র ৳২০ দিন</div>
+      </div>
+      <div class="step-row">
+        <div class="step-no">2</div>
+        <div class="step-text" data-i18n="step2">সাথে সাথে আপনার ছবি আর কথা উঠে যায়</div>
+      </div>
+      <div class="step-row">
+        <div class="step-no">3</div>
+        <div class="step-text" data-i18n="step3">পরের জন দখল না নেওয়া পর্যন্ত বিলবোর্ড আপনার</div>
+      </div>
+      <div style="text-align:center; margin-top:10px;">
+        <button class="btn yellow" id="openRulesBtn" data-i18n="fullRules">পুরো নিয়মকানুন →</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Yellow Hero -->
+    <section class="yellow-hero">
+      <div class="outline-title" data-i18n="brand">ঘোড়ার ডিম</div>
+      <p data-i18n="heroTagline">কিছুই না। কিন্তু পুরোটাই আপনার।</p>
+      <button class="sign red" id="openTakeoverBottom" data-i18n="ctaPrice">
+        বিলবোর্ড এ নিজের পছন্দের ছবি এবং নাম দিন ৳২০
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <div style="font-weight:700; font-size:1.2rem;">🥚 <span data-i18n="brand">ঘোড়ার ডিম</span></div>
+    <div class="footer-links">
+      <button id="footerClaim" data-i18n="claimNav">দখল নিন</button>
+      <button id="footerHof" data-i18n="hofNav">হল অফ ফেম</button>
+      <button id="footerRules" data-i18n="rulesNav">নিয়মকানুন</button>
+    </div>
+  </footer>
+
+  <!-- Takeover & Payment Modal -->
+  <div class="modal-backdrop" id="takeoverModal" aria-hidden="true">
+    <div class="modal">
+      <h3 data-i18n="modalTitle">বিলবোর্ড দখল ও ৳২০ পেমেন্ট</h3>
+
+      <div class="field">
+        <label data-i18n="nameLabel">নাম / ব্র্যান্ড</label>
+        <input id="inpName" type="text" placeholder="যেমন: Elyas" required />
+      </div>
+      <div class="field">
+        <label data-i18n="captionLabel">সাবটাইটেল / কথা</label>
+        <input id="inpCaption" type="text" placeholder="যেমন: A Gift By elyas" />
+      </div>
+      <div class="field">
+        <label data-i18n="photoLabel">ছবি আপলোড করুন</label>
+        <input id="inpPhoto" type="file" accept="image/*" />
+      </div>
+
+      <hr style="border:0; border-top:2px solid #ccc; margin:14px 0;" />
+
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="modeDemoBtn">Demo Mode</button>
+        <button type="button" class="mode-btn" id="modeLiveBtn">Live Gateway Mode</button>
+      </div>
+
+      <div class="pay-tabs">
+        <button type="button" class="pay-tab active" data-method="bkash">bKash</button>
+        <button type="button" class="pay-tab" data-method="nagad">Nagad</button>
+        <button type="button" class="pay-tab" data-method="card">Card</button>
+      </div>
+
+      <div id="demoPayFields">
+        <div class="notice" data-i18n="demoNotice">
+          এটি ডেমো পেমেন্ট—কোনো আসল টাকা কাটা হবে না। লাইভ পেমেন্টের জন্য ব্যাকএন্ড API যুক্ত করুন।
+        </div>
+        <div class="field">
+          <label>Demo TrxID</label>
+          <div style="display:flex; gap:6px;">
+            <input id="inpTrx" type="text" placeholder="DEMO-TRX-1234" />
+            <button type="button" class="btn" id="autoTrxBtn">Auto</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="livePayFields" style="display:none;">
+        <div class="notice" data-i18n="liveNotice">
+          Live মোডে আপনার ব্যাকএন্ড (/api/payments/create ও /api/payments/verify) থেকে PAID স্ট্যাটাস এলে তবেই বিলবোর্ড আনলক হবে।
+        </div>
+        <div class="field">
+          <label>Backend Base URL</label>
+          <input id="inpApiBase" type="url" placeholder="https://your-backend.example.com" />
+        </div>
+        <div class="field">
+          <label data-i18n="phoneLabel">গ্রাহকের মোবাইল (ঐচ্ছিক)</label>
+          <input id="inpPhone" type="tel" placeholder="01XXXXXXXXX" />
+        </div>
+        <button type="button" class="btn yellow" style="width:100%;" id="startLivePayBtn" data-i18n="startLiveBtn">
+          গেটওয়েতে ৳২০ পেমেন্ট শুরু করুন
+        </button>
+      </div>
+
+      <div class="status-box" id="payStatusBox"></div>
+
+      <div class="row-actions">
+        <button type="button" class="btn" id="closeTakeoverBtn" data-i18n="cancel">বাতিল</button>
+        <button type="button" class="btn primary" id="confirmDemoBtn" data-i18n="confirmDemo">
+          ডেমো পেমেন্টে দখল নিন (৳২০)
+        </button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <footer>© ২০২৬ Siam Mirza - Kushtia Polytechnic Institute</footer>
+  <!-- Info Modal (Rules / Hall of Fame) -->
+  <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+    <div class="modal">
+      <h3 id="infoTitle">নিয়মকানুন</h3>
+      <div id="infoBody" style="line-height:1.6; font-weight:600;"></div>
+      <div class="row-actions">
+        <button type="button" class="btn primary" id="closeInfoBtn" data-i18n="close">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    var DEFAULT_PASS = '123456';
-    var memPass = DEFAULT_PASS;
-    var memUsers = [];
-
-    function getPass() {
-      try { return localStorage.getItem('kpi_pass_final') || memPass; } catch (e) { return memPass; }
-    }
-    function setPass(p) {
-      memPass = p;
-      try { localStorage.setItem('kpi_pass_final', p); } catch (e) {}
-    }
-    function getUsers() {
-      try { return JSON.parse(localStorage.getItem('kpi_users_final') || '[]'); } catch (e) { return memUsers; }
-    }
-    function setUsers(u) {
-      memUsers = u;
-      try { localStorage.setItem('kpi_users_final', JSON.stringify(u)); } catch (e) {}
-    }
-
-    function toggleEye() {
-      var el = document.getElementById('admPass');
-      el.type = (el.type === 'password') ? 'text' : 'password';
-    }
-
-    function resetAdminPass() {
-      setPass(DEFAULT_PASS);
-      document.getElementById('admUser').value = 'admin';
-      document.getElementById('admPass').value = DEFAULT_PASS;
-      var m = document.getElementById('loginMsg');
-      m.className = 'msg ok';
-      m.textContent = 'পাসওয়ার্ড 123456 রিসেট হয়েছে।';
-    }
-
-    function doLogin(e) {
-      if (e && e.preventDefault) e.preventDefault();
-      var u = (document.getElementById('admUser').value || '').trim().toLowerCase();
-      var p = (document.getElementById('admPass').value || '').trim();
-      var m = document.getElementById('loginMsg');
-
-      if (u === 'admin' && p === getPass()) {
-        m.textContent = '';
-        document.getElementById('loginCard').style.display = 'none';
-        document.getElementById('adminPanel').style.display = 'block';
-        renderTable();
-      } else {
-        m.className = 'msg err';
-        m.textContent = 'ভুল Username বা Password! (admin / 123456)';
+    const STORAGE_KEY = "ghorar_dim_state_v1";
+    const I18N = {
+      bn: {
+        brand: "ঘোড়ার ডিম",
+        wantedTitle: "ধরিয়ে দিন",
+        wantedSub: "যেখানেই পাবেন, এঁকে ধরিয়ে দিন",
+        fugitiveTag: "পলাতক",
+        claimShort: "দখল নিন →",
+        timerLabel: "পলাতক আছে",
+        ctaPrice: "বিলবোর্ড এ নিজের পছন্দের ছবি এবং নাম দিন ৳২০",
+        downloadBtn: "↓ ছবি টি ডাউনলোড করুন",
+        statViewers: "জন দেখছে",
+        statToday: "আজকের দখল",
+        statTotal: "মোট দখল",
+        prevOwners: "আগে যারা ছিল",
+        howTitle: "ঘোড়ার ডিম কীভাবে কিনবেন",
+        step1: "মাত্র ৳২০ দিন",
+        step2: "সাথে সাথে আপনার ছবি আর কথা উঠে যায়",
+        step3: "পরের জন দখল না নেওয়া পর্যন্ত বিলবোর্ড আপনার",
+        fullRules: "পুরো নিয়মকানুন →",
+        heroTagline: "কিছুই না। কিন্তু পুরোটাই আপনার।",
+        claimNav: "দখল নিন",
+        hofNav: "হল অফ ফেম",
+        rulesNav: "নিয়মকানুন",
+        modalTitle: "বিলবোর্ড দখল ও ৳২০ পেমেন্ট",
+        nameLabel: "নাম / ব্র্যান্ড",
+        captionLabel: "সাবটাইটেল / কথা",
+        photoLabel: "ছবি আপলোড করুন",
+        demoNotice: "এটি ডেমো পেমেন্ট—কোনো আসল টাকা কাটা হবে না। লাইভ পেমেন্টের জন্য ব্যাকএন্ড API যুক্ত করুন।",
+        liveNotice: "Live মোডে আপনার ব্যাকএন্ড (/api/payments/create ও /api/payments/verify) থেকে PAID স্ট্যাটাস এলে তবেই বিলবোর্ড আনলক হবে।",
+        phoneLabel: "গ্রাহকের মোবাইল (ঐচ্ছিক)",
+        startLiveBtn: "গেটওয়েতে ৳২০ পেমেন্ট শুরু করুন",
+        cancel: "বাতিল",
+        confirmDemo: "ডেমো পেমেন্টে দখল নিন (৳২০)",
+        close: "বন্ধ করুন"
+      },
+      en: {
+        brand: "Ghorar Dim",
+        wantedTitle: "WANTED",
+        wantedSub: "Turn them in wherever you spot them",
+        fugitiveTag: "AT LARGE",
+        claimShort: "Claim →",
+        timerLabel: "On the run",
+        ctaPrice: "Put your photo & name on the billboard ৳20",
+        downloadBtn: "↓ Download Poster",
+        statViewers: "Watching",
+        statToday: "Today's Claims",
+        statTotal: "Total Claims",
+        prevOwners: "Previous Owners",
+        howTitle: "How to buy Ghorar Dim",
+        step1: "Pay just ৳20",
+        step2: "Your photo & line go live immediately",
+        step3: "The billboard stays yours until the next claim",
+        fullRules: "Full Rules →",
+        heroTagline: "Nothing at all. Yet completely yours.",
+        claimNav: "Claim",
+        hofNav: "Hall of Fame",
+        rulesNav: "Rules",
+        modalTitle: "Billboard Claim & ৳20 Payment",
+        nameLabel: "Name / Brand",
+        captionLabel: "Subtitle / Line",
+        photoLabel: "Upload Photo",
+        demoNotice: "Demo payment only—no real money is charged. Connect a backend API for live payments.",
+        liveNotice: "In Live mode, the billboard unlocks only after your backend verifies status === 'PAID'.",
+        phoneLabel: "Customer Phone (optional)",
+        startLiveBtn: "Start ৳20 Gateway Payment",
+        cancel: "Cancel",
+        confirmDemo: "Claim with Demo Payment (৳20)",
+        close: "Close"
       }
-      return false;
+    };
+
+    const defaultState = {
+      lang: "bn",
+      mode: "demo",
+      method: "bkash",
+      apiBase: "",
+      viewers: 23,
+      todayClaims: 6,
+      totalClaims: 50,
+      secondsLeft: 340,
+      current: {
+        owner: "PoriBazar",
+        caption: "A Gift By elyas",
+        quote: "বিলবোর্ড দখল করুন নিজের ছবি ও কথা দিয়ে।",
+        caseNo: "মামলা নং ০১২৯",
+        image: null
+      },
+      history: [
+        { owner: "NightOwl BD", caption: "3AM coding club", caseNo: "মামলা নং ০১২৮" },
+        { owner: "ChaiStation", caption: "Extra ginger, zero regret", caseNo: "মামলা নং ০১২৭" }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
     }
 
-    function doLogout() {
-      document.getElementById('passBox').style.display = 'none';
-      document.getElementById('adminPanel').style.display = 'none';
-      document.getElementById('loginCard').style.display = 'block';
+    let state = loadState();
+    let draftImageDataUrl = null;
+    let pollTimer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore quota errors if a large image was uploaded
+      }
     }
 
-    function togglePassBox(forceHide) {
-      var b = document.getElementById('passBox');
-      if (forceHide === false) { b.style.display = 'none'; return; }
-      b.style.display = (b.style.display === 'block') ? 'none' : 'block';
-      document.getElementById('passMsg').textContent = '';
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function savePass() {
-      var oldP = (document.getElementById('oldPass').value || '').trim();
-      var newP = (document.getElementById('newPass').value || '').trim();
-      var m = document.getElementById('passMsg');
-      if (oldP !== getPass()) { m.className = 'msg err'; m.textContent = 'বর্তমান পাসওয়ার্ড ভুল।'; return; }
-      if (newP.length < 4) { m.className = 'msg err'; m.textContent = 'নতুন পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে।'; return; }
-      setPass(newP);
-      document.getElementById('oldPass').value = '';
-      document.getElementById('newPass').value = '';
-      m.className = 'msg ok';
-      m.textContent = 'পাসওয়ার্ড পরিবর্তন হয়েছে!';
+    function applyLang() {
+      const dict = I18N[state.lang] || I18N.bn;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === state.lang);
+      });
     }
 
-    function submitUser(e) {
-      e.preventDefault();
-      var f = document.getElementById('uPic').files[0];
-      if (!f) return false;
-      var r = new FileReader();
-      r.onload = function() {
-        var list = getUsers();
-        list.push({
-          id: Date.now(),
-          name: document.getElementById('uName').value.trim(),
-          roll: document.getElementById('uRoll').value.trim(),
-          phone: document.getElementById('uPhone').value.trim(),
-          pic: r.result
+    function renderBoard() {
+      document.getElementById("boardOwner").textContent = state.current.owner;
+      document.getElementById("boardCaption").textContent = state.current.caption;
+      document.getElementById("boardQuote").textContent = state.current.quote;
+      document.getElementById("boardCase").textContent = state.current.caseNo;
+      if (state.current.image) {
+        document.getElementById("boardImg").src = state.current.image;
+      }
+
+      document.getElementById("statViewers").textContent = state.viewers;
+      document.getElementById("statToday").textContent = state.todayClaims;
+      document.getElementById("statTotal").textContent = state.totalClaims;
+
+      const list = document.getElementById("historyList");
+      list.innerHTML = "";
+      state.history.slice(0, 5).forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+        row.innerHTML = `<strong>${item.owner}</strong><span>${item.caseNo}</span>`;
+        row.addEventListener("click", () => {
+          showToast(`${item.owner} — ${item.caption}`);
         });
-        setUsers(list);
-        document.getElementById('userForm').reset();
-        document.getElementById('userMsg').textContent = 'তথ্য জমা হয়েছে।';
-        if (document.getElementById('adminPanel').style.display === 'block') renderTable();
+        list.appendChild(row);
+      });
+    }
+
+    function formatTimer(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    setInterval(() => {
+      state.secondsLeft = state.secondsLeft > 0 ? state.secondsLeft - 1 : 3600;
+      document.getElementById("timerDisplay").textContent = formatTimer(state.secondsLeft);
+    }, 1000);
+
+    function setMode(mode) {
+      state.mode = mode;
+      document.getElementById("modeDemoBtn").classList.toggle("active", mode === "demo");
+      document.getElementById("modeLiveBtn").classList.toggle("active", mode === "live");
+      document.getElementById("demoPayFields").style.display = mode === "demo" ? "block" : "none";
+      document.getElementById("livePayFields").style.display = mode === "live" ? "block" : "none";
+      document.getElementById("confirmDemoBtn").style.display = mode === "demo" ? "inline-block" : "none";
+      saveState();
+    }
+
+    function unlockTakeover(owner, caption, imageUrl, refLabel) {
+      state.history.unshift({
+        owner: state.current.owner,
+        caption: state.current.caption,
+        caseNo: state.current.caseNo
+      });
+      const nextCase = String(state.totalClaims + 1).padStart(4, "0");
+      state.current = {
+        owner,
+        caption: caption || (refLabel ? `Ref: ${refLabel}` : "Billboard Claimed"),
+        quote: `নতুন দখলদার: ${owner}`,
+        caseNo: `মামলা নং ${nextCase}`,
+        image: imageUrl || state.current.image
       };
-      r.readAsDataURL(f);
-      return false;
+      state.todayClaims += 1;
+      state.totalClaims += 1;
+      state.secondsLeft = 3600;
+      saveState();
+      renderBoard();
+      closeTakeoverModal();
+      showToast("বিলবোর্ড দখল সম্পন্ন হয়েছে!");
     }
 
-    function delUser(id) {
-      setUsers(getUsers().filter(function(x) { return x.id !== id; }));
-      renderTable();
+    function setStatus(text, isError = false) {
+      const box = document.getElementById("payStatusBox");
+      box.style.display = "block";
+      box.style.background = isError ? "#fee2e2" : "#eef2ff";
+      box.style.borderColor = isError ? "#b91c1c" : "#1d4ed8";
+      box.style.color = isError ? "#7f1d1d" : "#1e3a8a";
+      box.textContent = text;
     }
 
-    function renderTable() {
-      var list = getUsers();
-      document.getElementById('count').textContent = list.length;
-      document.getElementById('tbody').innerHTML = list.map(function(x) {
-        return '<tr><td><img src="' + x.pic + '"></td><td>' + x.name + '</td><td>' + x.roll + '</td><td>' + x.phone + '</td><td><button class="btn-red" onclick="delUser(' + x.id + ')">ডিলিট</button></td></tr>';
-      }).join('');
+    function openTakeoverModal() {
+      document.getElementById("inpApiBase").value = state.apiBase || "";
+      document.getElementById("payStatusBox").style.display = "none";
+      setMode(state.mode);
+      document.getElementById("takeoverModal").classList.add("open");
     }
+
+    function closeTakeoverModal() {
+      if (pollTimer) clearInterval(pollTimer);
+      document.getElementById("takeoverModal").classList.remove("open");
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lang = btn.dataset.lang;
+        saveState();
+        applyLang();
+      });
+    });
+
+    document.querySelectorAll(".pay-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.method = tab.dataset.method;
+        document.querySelectorAll(".pay-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        saveState();
+      });
+    });
+
+    document.getElementById("modeDemoBtn").addEventListener("click", () => setMode("demo"));
+    document.getElementById("modeLiveBtn").addEventListener("click", () => setMode("live"));
+
+    document.getElementById("inpPhoto").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { draftImageDataUrl = reader.result; };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("autoTrxBtn").addEventListener("click", () => {
+      document.getElementById("inpTrx").value = "DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    });
+
+    document.getElementById("confirmDemoBtn").addEventListener("click", () => {
+      const owner = document.getElementById("inpName").value.trim() || "Anonymous";
+      const caption = document.getElementById("inpCaption").value.trim();
+      const trx = document.getElementById("inpTrx").value.trim() || "DEMO-TRX";
+      unlockTakeover(owner, caption, draftImageDataUrl, `${state.method.toUpperCase()} ${trx}`);
+    });
+
+    document.getElementById("startLivePayBtn").addEventListener("click", async () => {
+      const apiBase = document.getElementById("inpApiBase").value.trim().replace(/\/+$/, "");
+      const owner = document.getElementById("inpName").value.trim() || "Anonymous";
+      const caption = document.getElementById("inpCaption").value.trim();
+      const phone = document.getElementById("inpPhone").value.trim();
+
+      if (!apiBase) {
+        setStatus("Backend Base URL দিন। এটি ছাড়া Live Gateway ভেরিফাই করা যাবে না।", true);
+        return;
+      }
+      state.apiBase = apiBase;
+      saveState();
+
+      try {
+        setStatus("অর্ডার তৈরি হচ্ছে...");
+        const createRes = await fetch(`${apiBase}/api/payments/create`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            amount: 20,
+            currency: "BDT",
+            method: state.method,
+            phone,
+            payload: { owner, caption }
+          })
+        });
+        const created = await createRes.json();
+        if (!createRes.ok || !created.orderId) {
+          throw new Error(created.error || "Order creation failed");
+        }
+
+        if (created.paymentUrl) {
+          window.open(created.paymentUrl, "_blank", "noopener,noreferrer");
+        }
+        setStatus(`Order ${created.orderId} তৈরি হয়েছে। পেমেন্ট শেষে সার্ভার ভেরিফিকেশন চলছে...`);
+
+        let attempts = 0;
+        if (pollTimer) clearInterval(pollTimer);
+        pollTimer = setInterval(async () => {
+          attempts += 1;
+          if (attempts > 30) {
+            clearInterval(pollTimer);
+            setStatus("ভেরিফিকেশন টাইমআউট হয়েছে। আবার চেষ্টা করুন।", true);
+            return;
+          }
+          try {
+            const vRes = await fetch(`${apiBase}/api/payments/verify?orderId=${encodeURIComponent(created.orderId)}`);
+            const vData = await vRes.json();
+            if (vData && vData.status === "PAID") {
+              clearInterval(pollTimer);
+              unlockTakeover(owner, caption, draftImageDataUrl, created.orderId);
+            }
+          } catch {
+            // Keep polling briefly while user completes checkout
+          }
+        }, 3000);
+      } catch (err) {
+        setStatus(`Live Payment Error: ${err.message}`, true);
+      }
+    });
+
+    document.getElementById("downloadPosterBtn").addEventListener("click", () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 800;
+      canvas.height = 1000;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#f3efe4";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#b83227";
+      ctx.font = "bold 76px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(state.lang === "en" ? "WANTED" : "ধরিয়ে দিন", 400, 140);
+      ctx.fillStyle = "#171717";
+      ctx.font = "bold 48px sans-serif";
+      ctx.fillText(state.current.owner, 400, 520);
+      ctx.font = "28px sans-serif";
+      ctx.fillText(state.current.caption, 400, 580);
+      ctx.fillText(state.current.caseNo, 400, 640);
+
+      const link = document.createElement("a");
+      link.download = "ghorar-dim-poster.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("পোস্টার ডাউনলোড হয়েছে!");
+    });
+
+    function openInfo(title, html) {
+      document.getElementById("infoTitle").textContent = title;
+      document.getElementById("infoBody").innerHTML = html;
+      document.getElementById("infoModal").classList.add("open");
+    }
+
+    document.getElementById("openTakeoverTop").addEventListener("click", openTakeoverModal);
+    document.getElementById("openTakeoverBtn").addEventListener("click", openTakeoverModal);
+    document.getElementById("openTakeoverBottom").addEventListener("click", openTakeoverModal);
+    document.getElementById("footerClaim").addEventListener("click", openTakeoverModal);
+    document.getElementById("closeTakeoverBtn").addEventListener("click", closeTakeoverModal);
+    document.getElementById("closeInfoBtn").addEventListener("click", () => {
+      document.getElementById("infoModal").classList.remove("open");
+    });
+
+    document.getElementById("openRulesBtn").addEventListener("click", () => openInfo(
+      "নিয়মকানুন",
+      "<p>১. মাত্র ৳২০ দিয়ে বিলবোর্ড দখল করা যায়।<br>২. পরের দখল না আসা পর্যন্ত আপনার ছবি ও নাম প্রদর্শিত হবে।<br>৩. Live Mode-এ সার্ভার থেকে PAID নিশ্চিত না হলে দখল আনলক হয় না।</p>"
+    ));
+    document.getElementById("footerRules").addEventListener("click", () => document.getElementById("openRulesBtn").click());
+    document.getElementById("footerHof").addEventListener("click", () => openInfo(
+      "হল অফ ফেম",
+      state.history.map((h, i) => `<p>${i + 1}. <strong>${h.owner}</strong> — ${h.caption}</p>`).join("") || "<p>কোনো রেকর্ড নেই।</p>"
+    ));
+
+    applyLang();
+    renderBoard();
+    document.getElementById("timerDisplay").textContent = formatTimer(state.secondsLeft);
   </script>
 </body>
 </html>
-
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Siam Mirza - Kushtia Polytechnic Institute</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid #334155;
-      padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
-    .logo { color: #38bdf8; font-weight: 700; font-size: 19px; }
-    nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    nav a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 7px; font-size: 14px; font-weight: 600; }
-    .nav-u { background: #38bdf8; color: #0f172a; }
-    .nav-a { background: #f59e0b; color: #0f172a; }
-
-    .hero {
-      max-width: 1020px; margin: 0 auto; padding: 48px 6% 24px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 32px; align-items: center;
-    }
-    .hero h1 { font-size: clamp(30px, 5vw, 44px); margin-bottom: 10px; }
-    .hero h1 span { color: #38bdf8; }
-    .hero p { color: #94a3b8; font-size: 17px; margin-bottom: 18px; }
-    .hero-img { display: flex; justify-content: center; }
-    .hero-img img {
-      width: 260px; height: 260px; border-radius: 50%; object-fit: cover;
-      border: 4px solid #38bdf8; box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
-      animation: float 3.2s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-14px); }
-    }
-
-    section { padding: 40px 6%; max-width: 1020px; margin: 0 auto; }
-    h2, h3 { margin-bottom: 12px; }
-    .card {
-      background: #1e293b; border: 1px solid #334155; border-radius: 12px;
-      padding: 24px; max-width: 540px; margin: 0 auto;
-    }
-    .panel {
-      display: none; background: #1e293b; border: 1px solid #f59e0b;
-      border-radius: 12px; padding: 24px; margin-top: 16px;
-    }
-    label { display: block; margin: 12px 0 6px; font-size: 14px; color: #cbd5e1; }
-    input {
-      width: 100%; padding: 11px 12px; border-radius: 8px;
-      border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px;
-    }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    button {
-      border: 0; border-radius: 8px; padding: 11px 16px;
-      font-weight: 700; font-size: 14px; cursor: pointer;
-    }
-    .btn-amber { background: #f59e0b; color: #0f172a; width: 100%; margin-top: 14px; }
-    .btn-sky { background: #38bdf8; color: #0f172a; }
-    .btn-gray { background: #475569; color: #fff; }
-    .btn-red { background: #ef4444; color: #fff; padding: 6px 12px; }
-    .msg { margin-top: 12px; font-size: 14px; min-height: 20px; }
-    .err { color: #fca5a5; }
-    .ok { color: #4ade80; }
-    .pass-box {
-      display: none; margin: 16px 0; padding: 16px;
-      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
-    }
-    .table-wrap { overflow-x: auto; margin-top: 16px; }
-    table { width: 100%; border-collapse: collapse; min-width: 560px; }
-    th, td { padding: 10px; border-bottom: 1px solid #334155; text-align: left; }
-    th { background: #0f172a; color: #f59e0b; }
-    td img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
-    footer { text-align: center; padding: 24px; color: #94a3b8; border-top: 1px solid #1e293b; font-size: 14px; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="logo">Siam Mirza | KPI</div>
-    <nav>
-      <a href="#home">হোম</a>
-      <a href="#user-sec" class="nav-u">User Login</a>
-      <a href="#admin-sec" class="nav-a">Admin Login</a>
-    </nav>
-  </header>
-
-  <section id="home" class="hero">
-    <div>
-      <h1>স্বাগতম! আমি <span>Siam Mirza</span></h1>
-      <p>Kushtia Polytechnic Institute — ইউজার তথ্য জমা ও অ্যাডমিন প্যানেল।</p>
-      <a href="#user-sec" class="btn-sky" style="display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700;">তথ্য জমা দিন</a>
-    </div>
-    <div class="hero-img">
-      <img src="FB_IMG_1796055014137.jpg" alt="Siam Mirza" onerror="this.onerror=null;this.src='1000066503.jpg';">
-    </div>
-  </section>
-
-  <section id="user-sec">
-    <div class="card">
-      <h2 style="color:#38bdf8;">User তথ্য জমা</h2>
-      <form id="userForm" onsubmit="return submitUser(event);">
-        <label for="uName">নাম</label>
-        <input id="uName" type="text" required placeholder="আপনার নাম">
-        <label for="uRoll">রোল নম্বর</label>
-        <input id="uRoll" type="text" required placeholder="যেমন: 123456">
-        <label for="uPhone">ফোন নম্বর</label>
-        <input id="uPhone" type="tel" required placeholder="017XXXXXXXX">
-        <label for="uPic">ছবি</label>
-        <input id="uPic" type="file" accept="image/*" required>
-        <button class="btn-sky" type="submit" style="width:100%; margin-top:14px;">সাবমিট করুন</button>
-      </form>
-      <div id="userMsg" class="msg ok"></div>
-    </div>
-  </section>
-
-  <section id="admin-sec">
-    <h2 style="text-align:center; color:#f59e0b;">Admin Login</h2>
-
-    <div class="card" id="loginCard">
-      <form id="loginForm" onsubmit="return doLogin(event);">
-        <label for="admUser">Username</label>
-        <input id="admUser" type="text" value="admin" autocapitalize="none" autocomplete="off">
-        <label for="admPass">Password</label>
-        <div class="row">
-          <input id="admPass" type="password" value="123456" autocomplete="off" style="flex:1;">
-          <button type="button" class="btn-gray" onclick="toggleEye()">দেখুন</button>
-        </div>
-        <button type="submit" class="btn-amber" onclick="return doLogin(event);">Admin লগইন</button>
-      </form>
-      <div class="row-between" style="margin-top:12px; font-size:13px; color:#94a3b8;">
-        <span>ডিফল্ট: <b>admin</b> / <b>123456</b></span>
-        <button type="button" class="btn-gray" style="padding:6px 10px; font-size:12px;" onclick="resetAdminPass()">পাসওয়ার্ড রিসেট</button>
-      </div>
-      <div id="loginMsg" class="msg err"></div>
-    </div>
-
-    <div class="panel" id="adminPanel">
-      <div class="row-between">
-        <h3 style="color:#f59e0b; margin:0;">Admin Panel (<span id="count">0</span>)</h3>
-        <div class="row">
-          <button type="button" class="btn-sky" onclick="togglePassBox()">পাসওয়ার্ড পরিবর্তন</button>
-          <button type="button" class="btn-gray" onclick="doLogout()">লগআউট</button>
-        </div>
-      </div>
-
-      <div class="pass-box" id="passBox">
-        <h3 style="color:#38bdf8; font-size:16px;">নতুন Admin Password সেট করুন</h3>
-        <label for="oldPass">বর্তমান পাসওয়ার্ড</label>
-        <input id="oldPass" type="password" placeholder="বর্তমান পাসওয়ার্ড">
-        <label for="newPass">নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label>
-        <input id="newPass" type="password" placeholder="নতুন পাসওয়ার্ড">
-        <div class="row" style="margin-top:12px;">
-          <button type="button" class="btn-sky" onclick="savePass()">সেভ করুন</button>
-          <button type="button" class="btn-gray" onclick="togglePassBox(false)">বাতিল</button>
-        </div>
-        <div id="passMsg" class="msg"></div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>ছবি</th><th>নাম</th><th>রোল</th><th>ফোন</th><th>অ্যাকশন</th></tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-    </div>
