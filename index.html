@@ -430,17 +430,14 @@
         
         <!-- লগইন ফর্ম -->
         <div class="form-box" id="adminLoginBox">
-            <p style="text-align:center; color:#94a3b8; margin-bottom:15px; font-size:13px;">
-                (ডেমো Username: <strong>admin</strong> | Password: <strong>1234</strong>)
-            </p>
             <form id="adminLoginForm">
                 <div class="form-group">
                     <label for="adminUser">Admin Username</label>
-                    <input type="text" id="adminUser" placeholder="admin" required>
+                    <input type="text" id="adminUser" placeholder="Username লিখুন" required>
                 </div>
                 <div class="form-group">
                     <label for="adminPass">Admin Password</label>
-                    <input type="password" id="adminPass" placeholder="••••" required>
+                    <input type="password" id="adminPass" placeholder="Password লিখুন" required>
                 </div>
                 <button type="submit" class="btn btn-admin" style="width: 100%; background:#f59e0b; color:#0f172a;">Admin লগইন</button>
             </form>
@@ -518,106 +515,4 @@
             const roll = document.getElementById('uRoll').value;
             const phone = document.getElementById('uPhone').value;
             const fileInput = document.getElementById('uPic');
-            const file = fileInput.files[0];
-
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const newUser = {
-                    id: Date.now(),
-                    name: name,
-                    roll: roll,
-                    phone: phone,
-                    picture: event.target.result // ছবিটি Base64 ফরম্যাটে সেভ হবে
-                };
-
-                // আগের ডাটা নিয়ে নতুন ডাটা যোগ করা
-                let users = JSON.parse(localStorage.getItem('kpi_users')) || [];
-                users.push(newUser);
-                localStorage.setItem('kpi_users', JSON.stringify(users));
-
-                // ফর্ম রিসেট করা এবং শুধু সফল বার্তা দেখানো (ডাটা দেখানো হবে না)
-                document.getElementById('userDataForm').reset();
-                const msg = document.getElementById('userSuccessMsg');
-                msg.style.display = 'block';
-                msg.innerText = 'ধন্যবাদ ' + name + '! আপনার তথ্য সফলভাবে Admin-এর কাছে জমা হয়েছে।';
-
-                setTimeout(() => {
-                    msg.style.display = 'none';
-                }, 5000);
-
-                // অ্যাডমিন আগে থেকেই লগইন থাকলে টেবিল আপডেট করা
-                if (document.getElementById('adminPanel').style.display === 'block') {
-                    loadUsersForAdmin();
-                }
-            };
-            reader.readAsDataURL(file);
-        });
-
-        // অ্যাডমিন লগইন চেক
-        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const user = document.getElementById('adminUser').value;
-            const pass = document.getElementById('adminPass').value;
-            const err = document.getElementById('adminErrorMsg');
-
-            if (user === 'admin' && pass === '1234') {
-                err.style.display = 'none';
-                document.getElementById('adminLoginBox').style.display = 'none';
-                document.getElementById('adminPanel').style.display = 'block';
-                loadUsersForAdmin();
-            } else {
-                err.style.display = 'block';
-                err.innerText = 'ভুল Username অথবা Password! আবার চেষ্টা করুন।';
-            }
-        });
-
-        // অ্যাডমিন প্যানেলে সব ইউজার ডাটা দেখানো
-        function loadUsersForAdmin() {
-            const tbody = document.getElementById('userDataTableBody');
-            const noDataMsg = document.getElementById('noDataMsg');
-            const users = JSON.parse(localStorage.getItem('kpi_users')) || [];
-
-            tbody.innerHTML = '';
-
-            if (users.length === 0) {
-                noDataMsg.style.display = 'block';
-                return;
-            } else {
-                noDataMsg.style.display = 'none';
-            }
-
-            users.forEach(user => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><img src="${user.picture}" alt="${user.name}"></td>
-                    <td>${user.name}</td>
-                    <td>${user.roll}</td>
-                    <td>${user.phone}</td>
-                    <td><button class="btn-delete" onclick="deleteUser(${user.id})">ডিলিট</button></td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        // অ্যাডমিন কর্তৃক ইউজার ডিলিট করা
-        function deleteUser(id) {
-            if (confirm('আপনি কি নিশ্চিত যে এই তথ্যটি ডিলিট করতে চান?')) {
-                let users = JSON.parse(localStorage.getItem('kpi_users')) || [];
-                users = users.filter(user => user.id !== id);
-                localStorage.setItem('kpi_users', JSON.stringify(users));
-                loadUsersForAdmin();
-            }
-        }
-
-        // অ্যাডমিন লগআউট
-        function adminLogout() {
-            document.getElementById('adminPanel').style.display = 'none';
-            document.getElementById('adminLoginBox').style.display = 'block';
-            document.getElementById('adminLoginForm').reset();
-        }
-    </script>
-
-</body>
-</html>
+            const file = fileInput.files
