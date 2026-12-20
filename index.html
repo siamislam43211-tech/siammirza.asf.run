@@ -1,0 +1,257 @@
+<title>SIAM MIRZA</title>
+<meta name="claude:search" content="Personal portfolio website for Siam Mirza, a programmer at Kushtia Polytechnic Institute. One page with an intro, a short code-style profile card and contact details for email and Facebook. Dark and light themes. Also called a personal site or developer portfolio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700;800&display=swap">
+<style>
+  /* Layout: one left-aligned column. Oversized name on top, a code-style profile card beside the intro, contact rows below. */
+  :root {
+    --bg: #eef3f1;
+    --surface: #ffffff;
+    --fg: #0d1b19;
+    --muted: #4d625e;
+    --line: #cddad6;
+    --accent: #0a7a69;
+    --accent-ink: #ffffff;
+    --code-bg: #0d1b19;
+    --code-fg: #d7e6e2;
+    --code-key: #6fe0c9;
+    --code-str: #f2c879;
+    --code-dim: #7f9a94;
+    --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #091110;
+      --surface: #101c1a;
+      --fg: #e4efec;
+      --muted: #93aaa5;
+      --line: #223532;
+      --accent: #43d6bb;
+      --accent-ink: #062a24;
+      --code-bg: #060c0b;
+      --code-fg: #cfe0dc;
+      --code-key: #6fe0c9;
+      --code-str: #f2c879;
+      --code-dim: #6b8680;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #091110;
+    --surface: #101c1a;
+    --fg: #e4efec;
+    --muted: #93aaa5;
+    --line: #223532;
+    --accent: #43d6bb;
+    --accent-ink: #062a24;
+    --code-bg: #060c0b;
+    --code-fg: #cfe0dc;
+    --code-key: #6fe0c9;
+    --code-str: #f2c879;
+    --code-dim: #6b8680;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 64rem; margin: 0 auto; }
+
+  header.top {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding-block: 1.25rem; border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.04em;
+  }
+  header.top .mark { font-weight: 500; }
+  header.top nav { display: flex; gap: 1.25rem; }
+  header.top nav a { text-decoration: none; color: var(--muted); }
+  header.top nav a:hover { color: var(--accent); }
+
+  .hero { padding-block: clamp(2.5rem, 8vw, 5.5rem) clamp(2rem, 6vw, 4rem); }
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 1.25rem;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(2.6rem, 12.5vw, 8rem);
+    line-height: 0.95; letter-spacing: -0.03em; margin: 0;
+    text-wrap: balance; overflow-wrap: anywhere;
+  }
+  h1 .second { color: var(--accent); display: block; }
+
+  .intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(1.5rem, 5vw, 3.5rem); align-items: start; margin-top: clamp(2rem, 6vw, 3.5rem);
+  }
+  .lede { font-size: clamp(1.125rem, 2.2vw, 1.35rem); line-height: 1.5; margin: 0 0 1rem; max-width: 34ch; }
+  .sub { color: var(--muted); margin: 0; max-width: 42ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem;
+    border-radius: 6px; font-weight: 500; text-decoration: none; border: 1px solid var(--line);
+    background: transparent; color: var(--fg); font-family: var(--font-body); font-size: 0.95rem; cursor: pointer;
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn:hover { border-color: var(--accent); }
+
+  .code {
+    background: var(--code-bg); color: var(--code-fg); border-radius: 10px;
+    border: 1px solid var(--line); min-width: 0;
+  }
+  .code .bar {
+    display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 1rem;
+    border-bottom: 1px solid rgba(127,154,148,0.25);
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--code-dim);
+  }
+  .code pre {
+    margin: 0; padding: 1.1rem 1rem 1.25rem; overflow-x: auto;
+    font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.75;
+  }
+  .k { color: var(--code-key); }
+  .s { color: var(--code-str); }
+  .d { color: var(--code-dim); }
+
+  section { padding-block: clamp(2rem, 6vw, 3.5rem); border-top: 1px solid var(--line); }
+  h2 {
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 1.9rem);
+    letter-spacing: -0.01em; margin: 0 0 1.25rem; text-wrap: balance;
+  }
+  .about p { max-width: 62ch; margin: 0; color: var(--muted); font-size: 1.0625rem; }
+  .about p strong { color: var(--fg); font-weight: 500; }
+
+  .contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+  .contact {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0;
+  }
+  .contact .label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .contact .value { font-family: var(--font-mono); font-size: 0.95rem; overflow-wrap: anywhere; user-select: all; }
+  .contact .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+  .note { min-height: 1.4em; margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--accent); }
+
+  footer {
+    padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+  }
+
+  @media (max-width: 720px) {
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    header.top nav { gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn, header.top nav a { transition: border-color 0.15s, color 0.15s, background 0.15s; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="mark">siam.mirza</span>
+    <nav aria-label="Page sections">
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Programmer &middot; Kushtia Polytechnic Institute</p>
+      <h1>SIAM <span class="second">MIRZA</span></h1>
+
+      <div class="intro">
+        <div>
+          <p class="lede">I write code at Kushtia Polytechnic Institute in Kushtia, Bangladesh.</p>
+          <p class="sub">This is my personal site. If you want to talk about code or work together, my email and Facebook are below.</p>
+          <div class="cta">
+            <a class="btn primary" href="#contact">Get in touch</a>
+            <a class="btn" href="https://www.facebook.com/share/1A8FaFQTQA/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+
+        <div class="code" role="img" aria-label="Profile card written as a code object: name Siam Mirza, role Programmer, institute Kushtia Polytechnic Institute, email siamislam43211@gmail.com">
+          <div class="bar"><span>profile.js</span><span>Kushtia, BD</span></div>
+<pre><span class="k">const</span> siam = {
+  name:      <span class="s">"Siam Mirza"</span>,
+  role:      <span class="s">"Programmer"</span>,
+  institute: <span class="s">"Kushtia Polytechnic Institute"</span>,
+  email:     <span class="s">"siamislam43211@gmail.com"</span>,
+  <span class="d">// say hello</span>
+};</pre>
+        </div>
+      </div>
+    </div>
+
+    <section class="about" id="about">
+      <h2>About</h2>
+      <p>I'm <strong>Siam Mirza</strong>, a programmer at <strong>Kushtia Polytechnic Institute</strong>. I like turning ideas into working code. This page is the simplest way to find me and reach out.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-list">
+        <div class="contact">
+          <span class="label">Email</span>
+          <span class="value" id="email-text">siamislam43211@gmail.com</span>
+          <div class="row">
+            <button class="btn primary" id="copy-email" type="button">Copy address</button>
+            <a class="btn" href="mailto:siamislam43211@gmail.com">Write an email</a>
+          </div>
+        </div>
+        <div class="contact">
+          <span class="label">Facebook</span>
+          <span class="value">Siam Mirza on Facebook</span>
+          <div class="row">
+            <a class="btn primary" href="https://www.facebook.com/share/1A8FaFQTQA/" target="_blank" rel="noopener noreferrer">Open profile</a>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="note" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Siam Mirza</span>
+    <span>Kushtia Polytechnic Institute</span>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy-email');
+    var note = document.getElementById('note');
+    var textEl = document.getElementById('email-text');
+    function selectText() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(textEl);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (e) {}
+    }
+    btn.addEventListener('click', function () {
+      var addr = textEl.textContent.trim();
+      var done = function () { note.textContent = 'Email address copied.'; };
+      var fail = function () { selectText(); note.textContent = 'Address selected. Copy it with your keyboard.'; };
+      try {
+        navigator.clipboard.writeText(addr).then(done, fail);
+      } catch (e) { fail(); }
+    });
+  })();
+</script>
