@@ -1,6 +1,266 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siam Mirza - Kushtia Polytechnic Institute</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid #334155;
+      padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .logo { color: #38bdf8; font-weight: 700; font-size: 19px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    nav a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 7px; font-size: 14px; font-weight: 600; }
+    .nav-u { background: #38bdf8; color: #0f172a; }
+    .nav-a { background: #f59e0b; color: #0f172a; }
+    section { padding: 48px 6%; max-width: 1020px; margin: 0 auto; }
+    h1, h2, h3 { margin-bottom: 12px; }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px;
+      padding: 24px; max-width: 540px; margin: 0 auto;
+    }
+    .panel {
+      display: none; background: #1e293b; border: 1px solid #f59e0b;
+      border-radius: 12px; padding: 24px; margin-top: 16px;
+    }
+    label { display: block; margin: 12px 0 6px; font-size: 14px; color: #cbd5e1; }
+    input {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px;
+    }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: 0; border-radius: 8px; padding: 11px 16px;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn-amber { background: #f59e0b; color: #0f172a; width: 100%; margin-top: 14px; }
+    .btn-sky { background: #38bdf8; color: #0f172a; }
+    .btn-gray { background: #475569; color: #fff; }
+    .btn-red { background: #ef4444; color: #fff; padding: 6px 12px; }
+    .msg { margin-top: 12px; font-size: 14px; min-height: 20px; }
+    .err { color: #fca5a5; }
+    .ok { color: #4ade80; }
+    .pass-box {
+      display: none; margin: 16px 0; padding: 16px;
+      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: 10px; border-bottom: 1px solid #334155; text-align: left; }
+    th { background: #0f172a; color: #f59e0b; }
+    td img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
+    footer { text-align: center; padding: 24px; color: #94a3b8; border-top: 1px solid #1e293b; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Siam Mirza | KPI</div>
+    <nav>
+      <a href="#user-sec">হোম</a>
+      <a href="#user-sec" class="nav-u">User Login</a>
+      <a href="#admin-sec" class="nav-a">Admin Login</a>
+    </nav>
+  </header>
+
+  <section id="user-sec">
+    <h1 style="text-align:center;">Siam Mirza — <span style="color:#38bdf8;">Kushtia Polytechnic Institute</span></h1>
+    <div class="card">
+      <h2 style="color:#38bdf8;">User তথ্য জমা</h2>
+      <form id="userForm" onsubmit="return submitUser(event);">
+        <label for="uName">নাম</label>
+        <input id="uName" type="text" required placeholder="আপনার নাম">
+        <label for="uRoll">রোল নম্বর</label>
+        <input id="uRoll" type="text" required placeholder="যেমন: 123456">
+        <label for="uPhone">ফোন নম্বর</label>
+        <input id="uPhone" type="tel" required placeholder="017XXXXXXXX">
+        <label for="uPic">ছবি</label>
+        <input id="uPic" type="file" accept="image/*" required>
+        <button class="btn-sky" type="submit" style="width:100%; margin-top:14px;">সাবমিট করুন</button>
+      </form>
+      <div id="userMsg" class="msg ok"></div>
+    </div>
+  </section>
+
+  <section id="admin-sec">
+    <h2 style="text-align:center; color:#f59e0b;">Admin Login</h2>
+
+    <div class="card" id="loginCard">
+      <form id="loginForm" onsubmit="return doLogin(event);">
+        <label for="admUser">Username</label>
+        <input id="admUser" type="text" value="admin" autocapitalize="none" autocomplete="off">
+        <label for="admPass">Password</label>
+        <div class="row">
+          <input id="admPass" type="password" value="123456" autocomplete="off" style="flex:1;">
+          <button type="button" class="btn-gray" onclick="toggleEye()">দেখুন</button>
+        </div>
+        <button type="submit" class="btn-amber" onclick="return doLogin(event);">Admin লগইন</button>
+      </form>
+      <div class="row-between" style="margin-top:12px; font-size:13px; color:#94a3b8;">
+        <span>ডিফল্ট: <b>admin</b> / <b>123456</b></span>
+        <button type="button" class="btn-gray" style="padding:6px 10px; font-size:12px;" onclick="resetAdminPass()">পাসওয়ার্ড রিসেট</button>
+      </div>
+      <div id="loginMsg" class="msg err"></div>
+    </div>
+
+    <div class="panel" id="adminPanel">
+      <div class="row-between">
+        <h3 style="color:#f59e0b; margin:0;">Admin Panel (<span id="count">0</span>)</h3>
+        <div class="row">
+          <button type="button" class="btn-sky" onclick="togglePassBox()">পাসওয়ার্ড পরিবর্তন</button>
+          <button type="button" class="btn-gray" onclick="doLogout()">লগআউট</button>
+        </div>
+      </div>
+
+      <div class="pass-box" id="passBox">
+        <h3 style="color:#38bdf8; font-size:16px;">নতুন Admin Password সেট করুন</h3>
+        <label for="oldPass">বর্তমান পাসওয়ার্ড</label>
+        <input id="oldPass" type="password" placeholder="বর্তমান পাসওয়ার্ড">
+        <label for="newPass">নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label>
+        <input id="newPass" type="password" placeholder="নতুন পাসওয়ার্ড">
+        <div class="row" style="margin-top:12px;">
+          <button type="button" class="btn-sky" onclick="savePass()">সেভ করুন</button>
+          <button type="button" class="btn-gray" onclick="togglePassBox(false)">বাতিল</button>
+        </div>
+        <div id="passMsg" class="msg"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ছবি</th><th>নাম</th><th>রোল</th><th>ফোন</th><th>অ্যাকশন</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>© ২০২৬ Siam Mirza - Kushtia Polytechnic Institute</footer>
+
+  <script>
+    var DEFAULT_PASS = '123456';
+    var memPass = DEFAULT_PASS;
+    var memUsers = [];
+
+    function getPass() {
+      try { return localStorage.getItem('kpi_pass_final') || memPass; } catch (e) { return memPass; }
+    }
+    function setPass(p) {
+      memPass = p;
+      try { localStorage.setItem('kpi_pass_final', p); } catch (e) {}
+    }
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem('kpi_users_final') || '[]'); } catch (e) { return memUsers; }
+    }
+    function setUsers(u) {
+      memUsers = u;
+      try { localStorage.setItem('kpi_users_final', JSON.stringify(u)); } catch (e) {}
+    }
+
+    function toggleEye() {
+      var el = document.getElementById('admPass');
+      el.type = (el.type === 'password') ? 'text' : 'password';
+    }
+
+    function resetAdminPass() {
+      setPass(DEFAULT_PASS);
+      document.getElementById('admUser').value = 'admin';
+      document.getElementById('admPass').value = DEFAULT_PASS;
+      var m = document.getElementById('loginMsg');
+      m.className = 'msg ok';
+      m.textContent = 'পাসওয়ার্ড 123456 রিসেট হয়েছে।';
+    }
+
+    function doLogin(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var u = (document.getElementById('admUser').value || '').trim().toLowerCase();
+      var p = (document.getElementById('admPass').value || '').trim();
+      var m = document.getElementById('loginMsg');
+
+      if (u === 'admin' && p === getPass()) {
+        m.textContent = '';
+        document.getElementById('loginCard').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        renderTable();
+      } else {
+        m.className = 'msg err';
+        m.textContent = 'ভুল Username বা Password! (admin / 123456)';
+      }
+      return false;
+    }
+
+    function doLogout() {
+      document.getElementById('passBox').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('loginCard').style.display = 'block';
+    }
+
+    function togglePassBox(forceHide) {
+      var b = document.getElementById('passBox');
+      if (forceHide === false) { b.style.display = 'none'; return; }
+      b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+      document.getElementById('passMsg').textContent = '';
+    }
+
+    function savePass() {
+      var oldP = (document.getElementById('oldPass').value || '').trim();
+      var newP = (document.getElementById('newPass').value || '').trim();
+      var m = document.getElementById('passMsg');
+      if (oldP !== getPass()) { m.className = 'msg err'; m.textContent = 'বর্তমান পাসওয়ার্ড ভুল।'; return; }
+      if (newP.length < 4) { m.className = 'msg err'; m.textContent = 'নতুন পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে।'; return; }
+      setPass(newP);
+      document.getElementById('oldPass').value = '';
+      document.getElementById('newPass').value = '';
+      m.className = 'msg ok';
+      m.textContent = 'পাসওয়ার্ড পরিবর্তন হয়েছে!';
+    }
+
+    function submitUser(e) {
+      e.preventDefault();
+      var f = document.getElementById('uPic').files[0];
+      if (!f) return false;
+      var r = new FileReader();
+      r.onload = function() {
+        var list = getUsers();
+        list.push({
+          id: Date.now(),
+          name: document.getElementById('uName').value.trim(),
+          roll: document.getElementById('uRoll').value.trim(),
+          phone: document.getElementById('uPhone').value.trim(),
+          pic: r.result
+        });
+        setUsers(list);
+        document.getElementById('userForm').reset();
+        document.getElementById('userMsg').textContent = 'তথ্য জমা হয়েছে।';
+        if (document.getElementById('adminPanel').style.display === 'block') renderTable();
+      };
+      r.readAsDataURL(f);
+      return false;
+    }
+
+    function delUser(id) {
+      setUsers(getUsers().filter(function(x) { return x.id !== id; }));
+      renderTable();
+    }
+
+    function renderTable() {
+      var list = getUsers();
+      document.getElementById('count').textContent = list.length;
+      document.getElementById('tbody').innerHTML = list.map(function(x) {
+        return '<tr><td><img src="' + x.pic + '"></td><td>' + x.name + '</td><td>' + x.roll + '</td><td>' + x.phone + '</td><td><button class="btn-red" onclick="delUser(' + x.id + ')">ডিলিট</button></td></tr>';
+      }).join('');
+    }
+  </script>
+</body>
+</html>
+ html>
+<html lang="bn">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siam Mirza - Kushtia Polytechnic Institute</title>
@@ -257,255 +517,4 @@
 
         <div id="adminLoginCard" class="card-box">
             <form id="adminLoginForm">
-                <div class="field">
-                    <label for="adminUser">Username</label>
-                    <input id="adminUser" type="text" value="admin" autocapitalize="none" autocomplete="off" required>
-                </div>
-                <div class="field">
-                    <label for="adminPass">Password</label>
-                    <div class="pass-row">
-                        <input id="adminPass" type="password" placeholder="123456" autocomplete="off" required>
-                        <button id="toggleEyeBtn" class="btn btn-muted btn-small" type="button">দেখুন</button>
-                    </div>
-                </div>
-                <button class="btn btn-admin w-full" type="submit">Admin লগইন</button>
-            </form>
-            <div class="helper-row">
-                <span>ডিফল্ট: <strong>admin</strong> / <strong>123456</strong></span>
-                <button id="resetPassBtn" class="link-btn" type="button">পাসওয়ার্ড রিসেট (123456)</button>
-            </div>
-            <div id="adminMsg" class="msg"></div>
-        </div>
-
-        <div id="adminPanel" class="admin-panel">
-            <div class="admin-top">
-                <h3 style="color:var(--admin)">সকল ইউজার (<span id="userCount">0</span>)</h3>
-                <div class="toolbar">
-                    <button id="togglePassBtn" class="btn btn-primary" type="button">পাসওয়ার্ড পরিবর্তন</button>
-                    <button id="exportJsonBtn" class="btn btn-muted" type="button">JSON ব্যাকআপ</button>
-                    <button id="logoutBtn" class="btn btn-muted" type="button">লগআউট</button>
-                </div>
-            </div>
-
-            <div id="passPanel" class="pass-panel">
-                <strong style="color:var(--accent)">নতুন Admin Password সেট করুন</strong>
-                <form id="passForm">
-                    <div class="pass-grid">
-                        <input id="curPass" type="password" placeholder="বর্তমান পাসওয়ার্ড" required>
-                        <input id="newPass" type="password" placeholder="নতুন পাসওয়ার্ড (৪+ অক্ষর)" required>
-                        <input id="confPass" type="password" placeholder="নতুন পাসওয়ার্ড নিশ্চিত করুন" required>
-                    </div>
-                    <div class="toolbar">
-                        <button class="btn btn-primary" type="submit">সেভ করুন</button>
-                        <button id="cancelPassBtn" class="btn btn-muted" type="button">বাতিল</button>
-                    </div>
-                </form>
-                <div id="passMsg" class="msg" style="text-align:left"></div>
-            </div>
-
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ছবি</th>
-                            <th>নাম</th>
-                            <th>রোল</th>
-                            <th>ফোন</th>
-                            <th>অ্যাকশন</th>
-                        </tr>
-                    </thead>
-                    <tbody id="usersBody"></tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <footer>© ২০২৬ Siam Mirza - Kushtia Polytechnic Institute</footer>
-
-    <script>
-    (() => {
-        const DEFAULT_PASS = '123456';
-        const USERS_KEY = 'kpi_users_v3';
-        const PASS_KEY = 'kpi_admin_pass_v3';
-        let memUsers = [];
-        let memPass = DEFAULT_PASS;
-
-        const storage = {
-            get(key) {
-                try { return window.localStorage.getItem(key); } catch (_) { return null; }
-            },
-            set(key, val) {
-                try { window.localStorage.setItem(key, val); return true; } catch (_) { return false; }
-            },
-            remove(key) {
-                try { window.localStorage.removeItem(key); } catch (_) {}
-            }
-        };
-
-        const getPass = () => {
-            const saved = storage.get(PASS_KEY);
-            return (saved && saved.trim()) ? saved.trim() : memPass;
-        };
-
-        const setPass = (p) => {
-            const clean = String(p).trim();
-            memPass = clean;
-            storage.set(PASS_KEY, clean);
-        };
-
-        const resetPass = () => {
-            memPass = DEFAULT_PASS;
-            storage.remove(PASS_KEY);
-        };
-
-        const getUsers = () => {
-            try {
-                const raw = storage.get(USERS_KEY);
-                return raw ? JSON.parse(raw) : memUsers;
-            } catch (_) {
-                return memUsers;
-            }
-        };
-
-        const saveUsers = (list) => {
-            memUsers = list;
-            if (!storage.set(USERS_KEY, JSON.stringify(list))) {
-                const trimmed = list.slice(-10);
-                memUsers = trimmed;
-                storage.set(USERS_KEY, JSON.stringify(trimmed));
-            }
-        };
-
-        const compressImage = (file) => new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onerror = () => reject(new Error('File read failed'));
-            reader.onload = () => {
-                const img = new Image();
-                img.onerror = () => resolve(reader.result);
-                img.onload = () => {
-                    const maxSide = 360;
-                    const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
-                    const canvas = document.createElement('canvas');
-                    canvas.width = Math.max(1, Math.round(img.width * ratio));
-                    canvas.height = Math.max(1, Math.round(img.height * ratio));
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    resolve(canvas.toDataURL('image/jpeg', 0.72));
-                };
-                img.src = reader.result;
-            };
-            reader.readAsDataURL(file);
-        });
-
-        const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (m) => ({
-            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[m]));
-
-        const renderUsers = () => {
-            const users = getUsers();
-            const tbody = document.getElementById('usersBody');
-            document.getElementById('userCount').textContent = users.length;
-
-            if (!users.length) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8">কোনো ইউজার তথ্য নেই।</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = users.map((u) => `
-                <tr>
-                    <td><img src="${u.picture}" alt="${escapeHtml(u.name)}"></td>
-                    <td>${escapeHtml(u.name)}</td>
-                    <td>${escapeHtml(u.roll)}</td>
-                    <td>${escapeHtml(u.phone)}</td>
-                    <td><button class="btn btn-danger" type="button" data-del="${u.id}">ডিলিট</button></td>
-                </tr>
-            `).join('');
-        };
-
-        document.getElementById('toggleEyeBtn').addEventListener('click', () => {
-            const input = document.getElementById('adminPass');
-            const btn = document.getElementById('toggleEyeBtn');
-            const isPass = input.type === 'password';
-            input.type = isPass ? 'text' : 'password';
-            btn.textContent = isPass ? 'লুকান' : 'দেখুন';
-        });
-
-        document.getElementById('resetPassBtn').addEventListener('click', () => {
-            resetPass();
-            document.getElementById('adminUser').value = 'admin';
-            document.getElementById('adminPass').value = DEFAULT_PASS;
-            const msg = document.getElementById('adminMsg');
-            msg.className = 'msg msg-ok';
-            msg.textContent = 'পাসওয়ার্ড ডিফল্ট (123456)-এ রিসেট হয়েছে। এখন লগইন করুন।';
-        });
-
-        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const user = document.getElementById('adminUser').value.trim().toLowerCase();
-            const pass = document.getElementById('adminPass').value.trim();
-            const msg = document.getElementById('adminMsg');
-
-            if (user === 'admin' && pass === getPass()) {
-                msg.textContent = '';
-                document.getElementById('adminLoginCard').style.display = 'none';
-                document.getElementById('adminPanel').style.display = 'block';
-                renderUsers();
-            } else {
-                msg.className = 'msg msg-err';
-                msg.textContent = 'ভুল Username বা Password! "পাসওয়ার্ড রিসেট (123456)" চাপুন।';
-            }
-        });
-
-        const setPassPanel = (open) => {
-            document.getElementById('passPanel').style.display = open ? 'block' : 'none';
-            document.getElementById('passMsg').textContent = '';
-            if (!open) document.getElementById('passForm').reset();
-        };
-
-        document.getElementById('togglePassBtn').addEventListener('click', () => {
-            const isOpen = document.getElementById('passPanel').style.display === 'block';
-            setPassPanel(!isOpen);
-        });
-        document.getElementById('cancelPassBtn').addEventListener('click', () => setPassPanel(false));
-
-        document.getElementById('passForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const cur = document.getElementById('curPass').value.trim();
-            const next = document.getElementById('newPass').value.trim();
-            const conf = document.getElementById('confPass').value.trim();
-            const msg = document.getElementById('passMsg');
-
-            if (cur !== getPass()) {
-                msg.className = 'msg msg-err';
-                msg.textContent = 'বর্তমান পাসওয়ার্ড সঠিক নয়।';
-                return;
-            }
-            if (next.length < 4) {
-                msg.className = 'msg msg-err';
-                msg.textContent = 'নতুন পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে।';
-                return;
-            }
-            if (next !== conf) {
-                msg.className = 'msg msg-err';
-                msg.textContent = 'নতুন পাসওয়ার্ড দুটি মেলেনি।';
-                return;
-            }
-            setPass(next);
-            msg.className = 'msg msg-ok';
-            msg.textContent = 'পাসওয়ার্ড আপডেট হয়েছে!';
-            document.getElementById('passForm').reset();
-        });
-
-        document.getElementById('logoutBtn').addEventListener('click', () => {
-            setPassPanel(false);
-            document.getElementById('adminPanel').style.display = 'none';
-            document.getElementById('adminLoginCard').style.display = 'block';
-            document.getElementById('adminPass').value = '';
-            document.getElementById('adminPass').type = 'password';
-            document.getElementById('toggleEyeBtn').textContent = 'দেখুন';
-        });
-
-        document.getElementById('exportJsonBtn').addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify(getUsers(), null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement
+                <div class=
