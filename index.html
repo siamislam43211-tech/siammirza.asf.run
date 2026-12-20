@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siam Mirza - Kushtia Polytechnic Institute</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid #334155;
+      padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .logo { color: #38bdf8; font-weight: 700; font-size: 19px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    nav a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 7px; font-size: 14px; font-weight: 600; }
+    .nav-u { background: #38bdf8; color: #0f172a; }
+    .nav-a { background: #f59e0b; color: #0f172a; }
+
+    .hero {
+      max-width: 1020px; margin: 0 auto; padding: 48px 6% 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px; align-items: center;
+    }
+    .hero h1 { font-size: clamp(30px, 5vw, 44px); margin-bottom: 10px; }
+    .hero h1 span { color: #38bdf8; }
+    .hero p { color: #94a3b8; font-size: 17px; margin-bottom: 18px; }
+    .hero-img { display: flex; justify-content: center; }
+    .hero-img img {
+      width: 260px; height: 260px; border-radius: 50%; object-fit: cover;
+      border: 4px solid #38bdf8; box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
+      animation: float 3.2s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    section { padding: 40px 6%; max-width: 1020px; margin: 0 auto; }
+    h2, h3 { margin-bottom: 12px; }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px;
+      padding: 24px; max-width: 540px; margin: 0 auto;
+    }
+    .panel {
+      display: none; background: #1e293b; border: 1px solid #f59e0b;
+      border-radius: 12px; padding: 24px; margin-top: 16px;
+    }
+    label { display: block; margin: 12px 0 6px; font-size: 14px; color: #cbd5e1; }
+    input {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px;
+    }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: 0; border-radius: 8px; padding: 11px 16px;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn-amber { background: #f59e0b; color: #0f172a; width: 100%; margin-top: 14px; }
+    .btn-sky { background: #38bdf8; color: #0f172a; }
+    .btn-gray { background: #475569; color: #fff; }
+    .btn-red { background: #ef4444; color: #fff; padding: 6px 12px; }
+    .msg { margin-top: 12px; font-size: 14px; min-height: 20px; }
+    .err { color: #fca5a5; }
+    .ok { color: #4ade80; }
+    .pass-box {
+      display: none; margin: 16px 0; padding: 16px;
+      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: 10px; border-bottom: 1px solid #334155; text-align: left; }
+    th { background: #0f172a; color: #f59e0b; }
+    td img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
+    footer { text-align: center; padding: 24px; color: #94a3b8; border-top: 1px solid #1e293b; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Siam Mirza | KPI</div>
+    <nav>
+      <a href="#home">হোম</a>
+      <a href="#user-sec" class="nav-u">User Login</a>
+      <a href="#admin-sec" class="nav-a">Admin Login</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div>
+      <h1>স্বাগতম! আমি <span>Siam Mirza</span></h1>
+      <p>Kushtia Polytechnic Institute — ইউজার তথ্য জমা ও অ্যাডমিন প্যানেল।</p>
+      <a href="#user-sec" class="btn-sky" style="display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700;">তথ্য জমা দিন</a>
+    </div>
+    <div class="hero-img">
+      <img src="1000066503.jpg" alt="Siam Mirza">
+    </div>
+  </section>
+
+  <section id="user-sec">
+    <div class="card">
+      <h2 style="color:#38bdf8;">User তথ্য জমা</h2>
+      <form id="userForm" onsubmit="return submitUser(event);">
+        <label for="uName">নাম</label>
+        <input id="uName" type="text" required placeholder="আপনার নাম">
+        <label for="uRoll">রোল নম্বর</label>
+        <input id="uRoll" type="text" required placeholder="যেমন: 123456">
+        <label for="uPhone">ফোন নম্বর</label>
+        <input id="uPhone" type="tel" required placeholder="017XXXXXXXX">
+        <label for="uPic">ছবি</label>
+        <input id="uPic" type="file" accept="image/*" required>
+        <button class="btn-sky" type="submit" style="width:100%; margin-top:14px;">সাবমিট করুন</button>
+      </form>
+      <div id="userMsg" class="msg ok"></div>
+    </div>
+  </section>
+
+  <section id="admin-sec">
+    <h2 style="text-align:center; color:#f59e0b;">Admin Login</h2>
+
+    <div class="card" id="loginCard">
+      <form id="loginForm" onsubmit="return doLogin(event);">
+        <label for="admUser">Username</label>
+        <input id="admUser" type="text" value="admin" autocapitalize="none" autocomplete="off">
+        <label for="admPass">Password</label>
+        <div class="row">
+          <input id="admPass" type="password" value="123456" autocomplete="off" style="flex:1;">
+          <button type="button" class="btn-gray" onclick="toggleEye()">দেখুন</button>
+        </div>
+        <button type="submit" class="btn-amber" onclick="return doLogin(event);">Admin লগইন</button>
+      </form>
+      <div class="row-between" style="margin-top:12px; font-size:13px; color:#94a3b8;">
+        <span>ডিফল্ট: <b>admin</b> / <b>123456</b></span>
+        <button type="button" class="btn-gray" style="padding:6px 10px; font-size:12px;" onclick="resetAdminPass()">পাসওয়ার্ড রিসেট</button>
+      </div>
+      <div id="loginMsg" class="msg err"></div>
+    </div>
+
+    <div class="panel" id="adminPanel">
+      <div class="row-between">
+        <h3 style="color:#f59e0b; margin:0;">Admin Panel (<span id="count">0</span>)</h3>
+        <div class="row">
+          <button type="button" class="btn-sky" onclick="togglePassBox()">পাসওয়ার্ড পরিবর্তন</button>
+          <button type="button" class="btn-gray" onclick="doLogout()">লগআউট</button>
+        </div>
+      </div>
+
+      <div class="pass-box" id="passBox">
+        <h3 style="color:#38bdf8; font-size:16px;">নতুন Admin Password সেট করুন</h3>
+        <label for="oldPass">বর্তমান পাসওয়ার্ড</label>
+        <input id="oldPass" type="password" placeholder="বর্তমান পাসওয়ার্ড">
+        <label for="newPass">নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label>
+        <input id="newPass" type="password" placeholder="নতুন পাসওয়ার্ড">
+        <div class="row" style="margin-top:12px;">
+          <button type="button" class="btn-sky" onclick="savePass()">সেভ করুন</button>
+          <button type="button" class="btn-gray" onclick="togglePassBox(false)">বাতিল</button>
+        </div>
+        <div id="passMsg" class="msg"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ছবি</th><th>নাম</th><th>রোল</th><th>ফোন</th><th>অ্যাকশন</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>© ২০২৬ Siam Mirza - Kushtia Polytechnic Institute</footer>
+
+  <script>
+    var DEFAULT_PASS = '123456';
+    var memPass = DEFAULT_PASS;
+    var memUsers = [];
+
+    function getPass() {
+      try { return localStorage.getItem('kpi_pass_final') || memPass; } catch (e) { return memPass; }
+    }
+    function setPass(p) {
+      memPass = p;
+      try { localStorage.setItem('kpi_pass_final', p); } catch (e) {}
+    }
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem('kpi_users_final') || '[]'); } catch (e) { return memUsers; }
+    }
+    function setUsers(u) {
+      memUsers = u;
+      try { localStorage.setItem('kpi_users_final', JSON.stringify(u)); } catch (e) {}
+    }
+
+    function toggleEye() {
+      var el = document.getElementById('admPass');
+      el.type = (el.type === 'password') ? 'text' : 'password';
+    }
+
+    function resetAdminPass() {
+      setPass(DEFAULT_PASS);
+      document.getElementById('admUser').value = 'admin';
+      document.getElementById('admPass').value = DEFAULT_PASS;
+      var m = document.getElementById('loginMsg');
+      m.className = 'msg ok';
+      m.textContent = 'পাসওয়ার্ড 123456 রিসেট হয়েছে।';
+    }
+
+    function doLogin(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var u = (document.getElementById('admUser').value || '').trim().toLowerCase();
+      var p = (document.getElementById('admPass').value || '').trim();
+      var m = document.getElementById('loginMsg');
+
+      if (u === 'admin' && p === getPass()) {
+        m.textContent = '';
+        document.getElementById('loginCard').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        renderTable();
+      } else {
+        m.className = 'msg err';
+        m.textContent = 'ভুল Username বা Password! (admin / 123456)';
+      }
+      return false;
+    }
+
+    function doLogout() {
+      document.getElementById('passBox').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('loginCard').style.display = 'block';
+    }
+
+    function togglePassBox(forceHide) {
+      var b = document.getElementById('passBox');
+      if (forceHide === false) { b.style.display = 'none'; return; }
+      b.style.display = (b.style.display === 'block') ? 'none' : 'block';
+      document.getElementById('passMsg').textContent = '';
+    }
+
+    function savePass() {
+      var oldP = (document.getElementById('oldPass').value || '').trim();
+      var newP = (document.getElementById('newPass').value || '').trim();
+      var m = document.getElementById('passMsg');
+      if (oldP !== getPass()) { m.className = 'msg err'; m.textContent = 'বর্তমান পাসওয়ার্ড ভুল।'; return; }
+      if (newP.length < 4) { m.className = 'msg err'; m.textContent = 'নতুন পাসওয়ার্ড অন্তত ৪ অক্ষরের হতে হবে।'; return; }
+      setPass(newP);
+      document.getElementById('oldPass').value = '';
+      document.getElementById('newPass').value = '';
+      m.className = 'msg ok';
+      m.textContent = 'পাসওয়ার্ড পরিবর্তন হয়েছে!';
+    }
+
+    function submitUser(e) {
+      e.preventDefault();
+      var f = document.getElementById('uPic').files[0];
+      if (!f) return false;
+      var r = new FileReader();
+      r.onload = function() {
+        var list = getUsers();
+        list.push({
+          id: Date.now(),
+          name: document.getElementById('uName').value.trim(),
+          roll: document.getElementById('uRoll').value.trim(),
+          phone: document.getElementById('uPhone').value.trim(),
+          pic: r.result
+        });
+        setUsers(list);
+        document.getElementById('userForm').reset();
+        document.getElementById('userMsg').textContent = 'তথ্য জমা হয়েছে।';
+        if (document.getElementById('adminPanel').style.display === 'block') renderTable();
+      };
+      r.readAsDataURL(f);
+      return false;
+    }
+
+    function delUser(id) {
+      setUsers(getUsers().filter(function(x) { return x.id !== id; }));
+      renderTable();
+    }
+
+    function renderTable() {
+      var list = getUsers();
+      document.getElementById('count').textContent = list.length;
+      document.getElementById('tbody').innerHTML = list.map(function(x) {
+        return '<tr><td><img src="' + x.pic + '"></td><td>' + x.name + '</td><td>' + x.roll + '</td><td>' + x.phone + '</td><td><button class="btn-red" onclick="delUser(' + x.id + ')">ডিলিট</button></td></tr>';
+      }).join('');
+    }
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siam Mirza - Kushtia Polytechnic Institute</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid #334155;
+      padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .logo { color: #38bdf8; font-weight: 700; font-size: 19px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    nav a { color: #cbd5e1; text-decoration: none; padding: 7px 12px; border-radius: 7px; font-size: 14px; font-weight: 600; }
+    .nav-u { background: #38bdf8; color: #0f172a; }
+    .nav-a { background: #f59e0b; color: #0f172a; }
+
+    .hero {
+      max-width: 1020px; margin: 0 auto; padding: 48px 6% 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px; align-items: center;
+    }
+    .hero h1 { font-size: clamp(30px, 5vw, 44px); margin-bottom: 10px; }
+    .hero h1 span { color: #38bdf8; }
+    .hero p { color: #94a3b8; font-size: 17px; margin-bottom: 18px; }
+    .hero-img { display: flex; justify-content: center; }
+    .hero-img img {
+      width: 260px; height: 260px; border-radius: 50%; object-fit: cover;
+      border: 4px solid #38bdf8; box-shadow: 0 0 28px rgba(56, 189, 248, 0.28);
+      animation: float 3.2s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    section { padding: 40px 6%; max-width: 1020px; margin: 0 auto; }
+    h2, h3 { margin-bottom: 12px; }
+    .card {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px;
+      padding: 24px; max-width: 540px; margin: 0 auto;
+    }
+    .panel {
+      display: none; background: #1e293b; border: 1px solid #f59e0b;
+      border-radius: 12px; padding: 24px; margin-top: 16px;
+    }
+    label { display: block; margin: 12px 0 6px; font-size: 14px; color: #cbd5e1; }
+    input {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px;
+    }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: 0; border-radius: 8px; padding: 11px 16px;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .btn-amber { background: #f59e0b; color: #0f172a; width: 100%; margin-top: 14px; }
+    .btn-sky { background: #38bdf8; color: #0f172a; }
+    .btn-gray { background: #475569; color: #fff; }
+    .btn-red { background: #ef4444; color: #fff; padding: 6px 12px; }
+    .msg { margin-top: 12px; font-size: 14px; min-height: 20px; }
+    .err { color: #fca5a5; }
+    .ok { color: #4ade80; }
+    .pass-box {
+      display: none; margin: 16px 0; padding: 16px;
+      background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: 10px; border-bottom: 1px solid #334155; text-align: left; }
+    th { background: #0f172a; color: #f59e0b; }
+    td img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px; }
+    footer { text-align: center; padding: 24px; color: #94a3b8; border-top: 1px solid #1e293b; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Siam Mirza | KPI</div>
+    <nav>
+      <a href="#home">হোম</a>
+      <a href="#user-sec" class="nav-u">User Login</a>
+      <a href="#admin-sec" class="nav-a">Admin Login</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div>
+      <h1>স্বাগতম! আমি <span>Siam Mirza</span></h1>
+      <p>Kushtia Polytechnic Institute — ইউজার তথ্য জমা ও অ্যাডমিন প্যানেল।</p>
+      <a href="#user-sec" class="btn-sky" style="display:inline-block;padding:11px 18px;border-radius:8px;text-decoration:none;font-weight:700;">তথ্য জমা দিন</a>
+    </div>
+    <div class="hero-img">
+      <img src="FB_IMG_1796055014137.jpg" alt="Siam Mirza" onerror="this.onerror=null;this.src='1000066503.jpg';">
+    </div>
+  </section>
+
+  <section id="user-sec">
+    <div class="card">
+      <h2 style="color:#38bdf8;">User তথ্য জমা</h2>
+      <form id="userForm" onsubmit="return submitUser(event);">
+        <label for="uName">নাম</label>
+        <input id="uName" type="text" required placeholder="আপনার নাম">
+        <label for="uRoll">রোল নম্বর</label>
+        <input id="uRoll" type="text" required placeholder="যেমন: 123456">
+        <label for="uPhone">ফোন নম্বর</label>
+        <input id="uPhone" type="tel" required placeholder="017XXXXXXXX">
+        <label for="uPic">ছবি</label>
+        <input id="uPic" type="file" accept="image/*" required>
+        <button class="btn-sky" type="submit" style="width:100%; margin-top:14px;">সাবমিট করুন</button>
+      </form>
+      <div id="userMsg" class="msg ok"></div>
+    </div>
+  </section>
+
+  <section id="admin-sec">
+    <h2 style="text-align:center; color:#f59e0b;">Admin Login</h2>
+
+    <div class="card" id="loginCard">
+      <form id="loginForm" onsubmit="return doLogin(event);">
+        <label for="admUser">Username</label>
+        <input id="admUser" type="text" value="admin" autocapitalize="none" autocomplete="off">
+        <label for="admPass">Password</label>
+        <div class="row">
+          <input id="admPass" type="password" value="123456" autocomplete="off" style="flex:1;">
+          <button type="button" class="btn-gray" onclick="toggleEye()">দেখুন</button>
+        </div>
+        <button type="submit" class="btn-amber" onclick="return doLogin(event);">Admin লগইন</button>
+      </form>
+      <div class="row-between" style="margin-top:12px; font-size:13px; color:#94a3b8;">
+        <span>ডিফল্ট: <b>admin</b> / <b>123456</b></span>
+        <button type="button" class="btn-gray" style="padding:6px 10px; font-size:12px;" onclick="resetAdminPass()">পাসওয়ার্ড রিসেট</button>
+      </div>
+      <div id="loginMsg" class="msg err"></div>
+    </div>
+
+    <div class="panel" id="adminPanel">
+      <div class="row-between">
+        <h3 style="color:#f59e0b; margin:0;">Admin Panel (<span id="count">0</span>)</h3>
+        <div class="row">
+          <button type="button" class="btn-sky" onclick="togglePassBox()">পাসওয়ার্ড পরিবর্তন</button>
+          <button type="button" class="btn-gray" onclick="doLogout()">লগআউট</button>
+        </div>
+      </div>
+
+      <div class="pass-box" id="passBox">
+        <h3 style="color:#38bdf8; font-size:16px;">নতুন Admin Password সেট করুন</h3>
+        <label for="oldPass">বর্তমান পাসওয়ার্ড</label>
+        <input id="oldPass" type="password" placeholder="বর্তমান পাসওয়ার্ড">
+        <label for="newPass">নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label>
+        <input id="newPass" type="password" placeholder="নতুন পাসওয়ার্ড">
+        <div class="row" style="margin-top:12px;">
+          <button type="button" class="btn-sky" onclick="savePass()">সেভ করুন</button>
+          <button type="button" class="btn-gray" onclick="togglePassBox(false)">বাতিল</button>
+        </div>
+        <div id="passMsg" class="msg"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ছবি</th><th>নাম</th><th>রোল</th><th>ফোন</th><th>অ্যাকশন</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
