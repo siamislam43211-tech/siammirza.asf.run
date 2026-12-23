@@ -58,6 +58,15 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
 @keyframes second{0%{opacity:0}60%{opacity:1}}
 @keyframes drift{to{transform:translate(18vmax,12vmax) scale(1.25)}}
 @keyframes run{to{background-position:0 48px,0 0}}
+.admin-btn{display:block;margin:14px 0 0 auto;background:transparent;color:var(--muted);border:1px solid var(--line)}
+dialog{width:min(360px,calc(100% - 32px));box-sizing:border-box;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:24px}
+dialog::backdrop{background:#000c}
+dialog input,dialog textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 14px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:16px var(--mono)}
+dialog button{margin:0 8px 8px 0}
+.userbar{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px;overflow-wrap:anywhere}
+.users{max-height:180px;overflow:auto;padding-left:18px;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:.85rem}
+.msg{color:var(--accent);font-size:.9rem;min-height:1.5em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -100,6 +109,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
 <text class="s2" x="300" y="276">ACCESS GRANTED</text>
 </g>
 </svg>
+<div class="userbar"><span id="hello" role="status"></span><button type="button" id="userBtn">User login</button></div>
 </header>
 
 <section>
@@ -119,8 +129,47 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
 <a class="fb" href="https://www.facebook.com/share/1EPpYcg4yz/" target="_blank" rel="noopener">Visit on Facebook</a>
 </section>
 
-<footer>© 2026 Siam Mirza. The KPI Hacker Group is a student community.</footer>
+<footer>© 2026 Siam Mirza. The KPI Hacker Group is a student community.
+<button type="button" class="admin-btn" id="adminOpen">Admin login</button></footer>
 </main>
+
+<dialog id="userLogin" aria-labelledby="userTitle">
+<form id="userForm">
+<h2 id="userTitle">User login</h2>
+<label for="uname">Your name</label>
+<input id="uname" autocomplete="name" maxlength="40" required>
+<label for="uphone">Mobile number</label>
+<input id="uphone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required>
+<p class="note">Your name and number are saved in this browser and shown in the admin panel.</p>
+<p class="msg" id="userMsg" role="alert"></p>
+<button type="submit">Login</button>
+<button type="button" data-close>Cancel</button>
+</form>
+</dialog>
+
+<dialog id="login" aria-labelledby="loginTitle">
+<form id="loginForm">
+<h2 id="loginTitle">Admin login</h2>
+<label for="pin">Enter PIN</label>
+<input id="pin" type="password" inputmode="numeric" autocomplete="off" required>
+<p class="msg" id="loginMsg" role="alert"></p>
+<button type="submit">Login</button>
+<button type="button" data-close>Cancel</button>
+</form>
+</dialog>
+
+<dialog id="panel" aria-labelledby="panelTitle">
+<h2 id="panelTitle">Admin panel</h2>
+<h3>User logins on this device</h3>
+<ul class="users" id="userList"></ul>
+<button type="button" id="clearUsers">Clear user list</button>
+<label for="newLine">New motivation line</label>
+<textarea id="newLine" rows="3" maxlength="200"></textarea>
+<p class="msg" id="panelMsg" role="status"></p>
+<button type="button" id="add">Add</button>
+<button type="button" id="reset">Remove added lines</button>
+<button type="button" data-close>Logout</button>
+</dialog>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -134,6 +183,68 @@ const lines=["Every expert programmer once stared at their first error and did n
 "Learn how things break so you can build things that hold."];
 let n=0;
 $('next').addEventListener('click',()=>{n=(n+1)%lines.length;$('q').textContent=lines[n]});
+
+// Admin login (front-end only: anyone can read this code, so it protects nothing secret)
+const ADMIN_PIN='135232';
+const base=lines.length;
+try{const saved=JSON.parse(localStorage.getItem('kpihgLines'));if(Array.isArray(saved))lines.push(...saved)}catch(e){}
+const store=()=>{try{localStorage.setItem('kpihgLines',JSON.stringify(lines.slice(base)));return true}catch(e){return false}};
+$('adminOpen').addEventListener('click',()=>{$('loginForm').reset();$('loginMsg').textContent='';$('login').showModal()});
+$('loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('pin').value!==ADMIN_PIN){$('loginMsg').textContent='Wrong PIN. Try again.';$('pin').value='';return}
+  $('login').close();$('panelMsg').textContent='';renderUsers();$('panel').showModal();
+});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+$('add').addEventListener('click',()=>{
+  const t=$('newLine').value.trim();
+  if(!t){$('panelMsg').textContent='Write a line first.';return}
+  lines.push(t);n=lines.length-1;$('q').textContent=t;$('newLine').value='';
+  $('panelMsg').textContent=store()?'Added and saved on this device.':'Added, but this browser could not save it.';
+});
+$('reset').addEventListener('click',()=>{
+  lines.length=base;n=0;$('q').textContent=lines[0];
+  $('panelMsg').textContent=store()?'Added lines removed.':'Removed, but this browser could not save the change.';
+});
+
+// User list for the admin panel
+const readUsers=()=>{try{const a=JSON.parse(localStorage.getItem('kpihgUsers'));return Array.isArray(a)?a:[]}catch(e){return[]}};
+function renderUsers(){
+  const list=readUsers();
+  $('userList').replaceChildren(...(list.length?list:[null]).map(u=>{
+    const li=document.createElement('li');
+    li.textContent=u?u.name+' · '+u.phone+' · '+u.time:'No user logins yet.';
+    return li;
+  }));
+}
+function addUser(u){
+  const list=readUsers().filter(o=>o.phone!==u.phone);
+  list.unshift({...u,time:new Date().toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})});
+  try{localStorage.setItem('kpihgUsers',JSON.stringify(list.slice(0,100)))}catch(e){}
+}
+$('clearUsers').addEventListener('click',()=>{try{localStorage.removeItem('kpihgUsers')}catch(e){}renderUsers()});
+
+// User login (kept only in the visitor's own browser; nothing is sent anywhere)
+let user=null;
+try{user=JSON.parse(localStorage.getItem('kpihgUser'))}catch(e){}
+function showUser(){
+  $('hello').textContent=user&&user.name?'Welcome, '+user.name:'';
+  $('userBtn').textContent=user&&user.name?'Logout':'User login';
+}
+$('userBtn').addEventListener('click',()=>{
+  if(user&&user.name){user=null;try{localStorage.removeItem('kpihgUser')}catch(e){}showUser();return}
+  $('userForm').reset();$('userMsg').textContent='';$('userLogin').showModal();
+});
+$('userForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('uname').value.trim(),phone=$('uphone').value.replace(/[\s-]/g,'').replace(/^\+?88/,'');
+  if(!name){$('userMsg').textContent='Enter your name.';return}
+  if(!/^01[3-9]\d{8}$/.test(phone)){$('userMsg').textContent='Enter a valid 11-digit mobile number.';return}
+  user={name,phone};
+  try{localStorage.setItem('kpihgUser',JSON.stringify(user))}catch(e){}
+  addUser(user);$('userLogin').close();showUser();
+});
+showUser();
 
 // Falling code
 [18,48,78,108,138,462,492,522,552,582].forEach(px=>{
