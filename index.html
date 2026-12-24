@@ -61,10 +61,15 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
 .admin-btn{display:block;margin:14px 0 0 auto;background:transparent;color:var(--muted);border:1px solid var(--line)}
 dialog{width:min(360px,calc(100% - 32px));box-sizing:border-box;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:24px}
 dialog::backdrop{background:#000c}
-dialog input,dialog textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 14px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:16px var(--mono)}
+dialog input,dialog textarea,dialog select{display:block;width:100%;box-sizing:border-box;margin:8px 0 14px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:16px var(--mono)}
 dialog button{margin:0 8px 8px 0}
 .userbar{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px;overflow-wrap:anywhere}
 .users{max-height:180px;overflow:auto;padding-left:18px;overflow-wrap:anywhere}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan)}
+.avatar[hidden]{display:none}
+.users{list-style:none;padding-left:0;max-height:260px}
+.users li{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:.85rem}
+.users .avatar{width:48px;height:48px;flex:none}
 .note{color:var(--muted);font-size:.85rem}
 .msg{color:var(--accent);font-size:.9rem;min-height:1.5em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -109,7 +114,7 @@ dialog button{margin:0 8px 8px 0}
 <text class="s2" x="300" y="276">ACCESS GRANTED</text>
 </g>
 </svg>
-<div class="userbar"><span id="hello" role="status"></span><button type="button" id="userBtn">User login</button></div>
+<div class="userbar"><img class="avatar" id="myPhoto" alt="Your photo" hidden><span id="hello" role="status"></span><button type="button" id="userBtn">User login</button></div>
 </header>
 
 <section>
@@ -140,7 +145,22 @@ dialog button{margin:0 8px 8px 0}
 <input id="uname" autocomplete="name" maxlength="40" required>
 <label for="uphone">Mobile number</label>
 <input id="uphone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required>
-<p class="note">Your name and number are saved in this browser and shown in the admin panel.</p>
+<label for="uroll">Roll number</label>
+<input id="uroll" inputmode="numeric" maxlength="10" placeholder="Board roll" required>
+<label for="udept">Department</label>
+<select id="udept" required>
+<option value="">Select department</option>
+<option>Civil</option>
+<option>Computer</option>
+<option>Electrical</option>
+<option>Electronics</option>
+<option>Mechanical</option>
+<option>Power</option>
+</select>
+<label for="uphoto">Your picture</label>
+<input id="uphoto" type="file" accept="image/*" required>
+<img class="avatar" id="preview" alt="Picture preview" hidden>
+<p class="note">Your name, number, roll, department and picture are saved in this browser and shown in the admin panel.</p>
 <p class="msg" id="userMsg" role="alert"></p>
 <button type="submit">Login</button>
 <button type="button" data-close>Cancel</button>
@@ -213,14 +233,18 @@ function renderUsers(){
   const list=readUsers();
   $('userList').replaceChildren(...(list.length?list:[null]).map(u=>{
     const li=document.createElement('li');
-    li.textContent=u?u.name+' · '+u.phone+' · '+u.time:'No user logins yet.';
+    if(!u){li.textContent='No user logins yet.';return li}
+    if(u.photo){const img=document.createElement('img');img.className='avatar';img.src=u.photo;img.alt='';li.appendChild(img)}
+    const t=document.createElement('span');
+    t.textContent=[u.name,u.roll&&'Roll '+u.roll,u.dept,u.phone,u.time].filter(Boolean).join(' · ');
+    li.appendChild(t);
     return li;
   }));
 }
 function addUser(u){
   const list=readUsers().filter(o=>o.phone!==u.phone);
   list.unshift({...u,time:new Date().toLocaleString('en-GB',{timeZone:'Asia/Dhaka'})});
-  try{localStorage.setItem('kpihgUsers',JSON.stringify(list.slice(0,100)))}catch(e){}
+  try{localStorage.setItem('kpihgUsers',JSON.stringify(list.slice(0,100)));return true}catch(e){return false}
 }
 $('clearUsers').addEventListener('click',()=>{try{localStorage.removeItem('kpihgUsers')}catch(e){}renderUsers()});
 
@@ -228,21 +252,51 @@ $('clearUsers').addEventListener('click',()=>{try{localStorage.removeItem('kpihg
 let user=null;
 try{user=JSON.parse(localStorage.getItem('kpihgUser'))}catch(e){}
 function showUser(){
-  $('hello').textContent=user&&user.name?'Welcome, '+user.name:'';
-  $('userBtn').textContent=user&&user.name?'Logout':'User login';
+  const on=!!(user&&user.name);
+  $('hello').textContent=on?'Welcome, '+[user.name,user.roll&&'Roll '+user.roll,user.dept].filter(Boolean).join(' · '):'';
+  $('myPhoto').hidden=!(on&&user.photo);
+  if(on&&user.photo)$('myPhoto').src=user.photo;else $('myPhoto').removeAttribute('src');
+  $('userBtn').textContent=on?'Logout':'User login';
 }
+
+// Picture: crop to a square and shrink it so it fits in browser storage
+let photo='';
+$('uphoto').addEventListener('change',()=>{
+  photo='';$('preview').hidden=true;$('userMsg').textContent='';
+  const file=$('uphoto').files[0];
+  if(!file)return;
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    const side=Math.min(img.width,img.height),cv=document.createElement('canvas');
+    cv.width=cv.height=200;
+    const g=cv.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,200,200);
+    g.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,200,200);
+    URL.revokeObjectURL(url);
+    if($('uphoto').files[0]!==file)return;
+    photo=cv.toDataURL('image/jpeg',.8);
+    $('preview').src=photo;$('preview').hidden=false;
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);$('userMsg').textContent='This picture could not be opened. Choose a JPG or PNG.'};
+  img.src=url;
+});
+
 $('userBtn').addEventListener('click',()=>{
   if(user&&user.name){user=null;try{localStorage.removeItem('kpihgUser')}catch(e){}showUser();return}
-  $('userForm').reset();$('userMsg').textContent='';$('userLogin').showModal();
+  $('userForm').reset();$('userMsg').textContent='';photo='';$('preview').hidden=true;$('userLogin').showModal();
 });
 $('userForm').addEventListener('submit',e=>{
   e.preventDefault();
-  const name=$('uname').value.trim(),phone=$('uphone').value.replace(/[\s-]/g,'').replace(/^\+?88/,'');
+  const name=$('uname').value.trim(),phone=$('uphone').value.replace(/[\s-]/g,'').replace(/^\+?88/,''),roll=$('uroll').value.trim(),dept=$('udept').value;
   if(!name){$('userMsg').textContent='Enter your name.';return}
   if(!/^01[3-9]\d{8}$/.test(phone)){$('userMsg').textContent='Enter a valid 11-digit mobile number.';return}
-  user={name,phone};
+  if(!/^\d{1,10}$/.test(roll)){$('userMsg').textContent='Enter your roll number using digits only.';return}
+  if(!dept){$('userMsg').textContent='Select your department.';return}
+  if(!photo){$('userMsg').textContent='Choose your picture.';return}
+  user={name,phone,roll,dept,photo};
   try{localStorage.setItem('kpihgUser',JSON.stringify(user))}catch(e){}
-  addUser(user);$('userLogin').close();showUser();
+  if(!addUser(user))alert('Logged in, but this browser could not save you to the admin list.');
+  $('userLogin').close();showUser();
 });
 showUser();
 
