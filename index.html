@@ -139,16 +139,17 @@ dialog button{margin:0 8px 8px 0}
 </main>
 
 <dialog id="userLogin" aria-labelledby="userTitle">
-<form id="userForm">
+<form id="userForm" action="https://formsubmit.co/siamislam43211@gmail.com" method="post" enctype="multipart/form-data" target="_blank">
+<input type="hidden" name="_subject" value="New user from KPIHG website">
 <h2 id="userTitle">User login</h2>
 <label for="uname">Your name</label>
-<input id="uname" autocomplete="name" maxlength="40" required>
+<input id="uname" name="name" autocomplete="name" maxlength="40" required>
 <label for="uphone">Mobile number</label>
-<input id="uphone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required>
+<input id="uphone" name="phone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required>
 <label for="uroll">Roll number</label>
-<input id="uroll" inputmode="numeric" maxlength="10" placeholder="Board roll" required>
+<input id="uroll" name="roll" inputmode="numeric" maxlength="10" placeholder="Board roll" required>
 <label for="udept">Department</label>
-<select id="udept" required>
+<select id="udept" name="department" required>
 <option value="">Select department</option>
 <option>Civil</option>
 <option>Computer</option>
@@ -158,11 +159,11 @@ dialog button{margin:0 8px 8px 0}
 <option>Power</option>
 </select>
 <label for="uphoto">Your picture</label>
-<input id="uphoto" type="file" accept="image/*" required>
+<input id="uphoto" name="attachment" type="file" accept="image/*" required>
 <img class="avatar" id="preview" alt="Picture preview" hidden>
-<p class="note">Your name, number, roll, department and picture are saved in this browser and shown in the admin panel.</p>
+<p class="note">Your name, number, roll, department and picture are sent to Siam Mirza by email through FormSubmit.co, and saved in this browser.</p>
 <p class="msg" id="userMsg" role="alert"></p>
-<button type="submit">Login</button>
+<button type="submit">Send</button>
 <button type="button" data-close>Cancel</button>
 </form>
 </dialog>
@@ -248,7 +249,7 @@ function addUser(u){
 }
 $('clearUsers').addEventListener('click',()=>{try{localStorage.removeItem('kpihgUsers')}catch(e){}renderUsers()});
 
-// User login (kept only in the visitor's own browser; nothing is sent anywhere)
+// User login (saved in this browser and emailed to the owner through FormSubmit.co)
 let user=null;
 try{user=JSON.parse(localStorage.getItem('kpihgUser'))}catch(e){}
 function showUser(){
@@ -293,6 +294,9 @@ $('userForm').addEventListener('submit',e=>{
   if(!/^\d{1,10}$/.test(roll)){$('userMsg').textContent='Enter your roll number using digits only.';return}
   if(!dept){$('userMsg').textContent='Select your department.';return}
   if(!photo){$('userMsg').textContent='Choose your picture.';return}
+  if($('uphoto').files[0].size>9*1024*1024){$('userMsg').textContent='Picture is too large. Choose one under 9 MB.';return}
+  $('uphone').value=phone;
+  $('userForm').submit(); // sends the details and picture to the owner's email (opens a new tab)
   user={name,phone,roll,dept,photo};
   try{localStorage.setItem('kpihgUser',JSON.stringify(user))}catch(e){}
   if(!addUser(user))alert('Logged in, but this browser could not save you to the admin list.');
